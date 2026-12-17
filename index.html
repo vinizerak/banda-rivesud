@@ -56,7 +56,7 @@ body::after {
   transition: background-image 0.5s ease, opacity 0.5s ease;
 }
 
-/* ── NAV GLOBAL (cultos/ensaio) ── */
+/* ── NAV GLOBAL (cultos/agenda) ── */
 #other-nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 100;
   display: none;
@@ -549,89 +549,97 @@ body::after {
 }
 
 
-#panel-ensaio { display: none; padding-top: 76px; }
-#panel-ensaio.active { display: block; }
-.ensaio-choice-row { display: flex; gap: 12px; margin-bottom: 20px; padding: 0 16px; }
-.ensaio-choice-card { flex: 1; border: 1.5px solid var(--border); border-radius: 14px; padding: 20px 12px 16px; background: var(--surface); cursor: pointer; text-align: center; transition: all 0.15s; font-family: 'DM Sans', sans-serif; display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.ensaio-choice-card:hover { border-color: var(--accent-mid); background: var(--accent-light); }
-.ensaio-choice-card.selected { border-color: var(--accent); background: var(--accent-light); }
-.ensaio-choice-icon { font-size: 28px; }
-.ensaio-choice-lbl { font-size: 14px; font-weight: 600; color: var(--text); }
-.ensaio-choice-sub { font-size: 11px; color: var(--muted); }
-.ensaio-choice-card.selected .ensaio-choice-lbl { color: var(--accent); }
-.ensaio-culto-info { font-size: 12px; color: var(--muted); margin-bottom: 12px; padding: 0 18px; }
-.ensaio-song-btn { width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 13px 16px; margin-bottom: 8px; display: flex; align-items: center; gap: 12px; cursor: pointer; transition: all 0.15s; font-family: 'DM Sans', sans-serif; text-align: left; }
-.ensaio-song-btn:hover { border-color: var(--accent-mid); background: var(--accent-light); }
-.ensaio-song-btn:active { transform: scale(0.99); }
-.ensaio-song-num { font-size: 11px; color: var(--muted); width: 20px; flex-shrink: 0; }
-.ensaio-song-info { flex: 1; min-width: 0; }
-.ensaio-song-name { font-size: 14px; font-weight: 500; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ensaio-song-artist { font-size: 12px; color: var(--muted); margin-top: 1px; }
-.ensaio-song-tom { font-size: 11px; font-weight: 600; color: var(--accent-mid); background: var(--accent-light); padding: 3px 9px; border-radius: 99px; flex-shrink: 0; }
-.ensaio-song-arrow { font-size: 16px; color: var(--muted); flex-shrink: 0; }
-.ensaio-no-culto { text-align: center; padding: 40px 20px; color: var(--muted); font-size: 14px; }
-
-#ensaio-fs { display: none; position: fixed; inset: 0; z-index: 500; background: #000; overflow: hidden; clip-path: inset(0 0 56px 0); }
-#ensaio-fs.open { display: block; }
-#ensaio-iframe { position: absolute; top: 0; left: 0; right: 0; bottom: -60px; width: 100%; height: calc(100% - 56px + 60px); border: none; display: block; }
-.ensaio-no-cifra { position: absolute; top: 0; left: 0; right: 0; bottom: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: rgba(255,255,255,0.5); font-size: 15px; text-align: center; padding: 32px; background: #0d1a08; }
-.ensaio-no-cifra .icon { font-size: 40px; opacity: 0.5; }
-.ensaio-ext-link { font-size: 13px; color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); padding: 8px 18px; border-radius: 99px; text-decoration: none; margin-top: 4px; transition: all 0.15s; }
-.ensaio-ext-link:hover { background: rgba(255,255,255,0.14); color: #fff; }
-#ensaio-bar { position: fixed; bottom: 0; left: 0; right: 0; height: 56px; background: rgba(10,20,6,0.96); backdrop-filter: blur(12px); border-top: 1px solid rgba(255,255,255,0.08); display: none; align-items: center; z-index: 510; user-select: none; }
-#ensaio-bar.open { display: flex; }
-.ensaio-bar-btn { flex-shrink: 0; height: 56px; width: 64px; background: none; border: none; color: #fff; font-size: 24px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.12s; -webkit-tap-highlight-color: transparent; }
-.ensaio-bar-btn:active { background: rgba(255,255,255,0.1); }
-.ensaio-bar-btn:disabled { opacity: 0.2; cursor: not-allowed; }
-.ensaio-bar-btn.close { color: rgba(255,255,255,0.5); font-size: 18px; }
-.ensaio-bar-btn.menu { color: rgba(255,255,255,0.7); font-size: 20px; }
-.ensaio-bar-nome { flex: 1; font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.75); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; padding: 0 4px; pointer-events: none; }
-#ensaio-loading { display: none; position: fixed; inset: 0; z-index: 600; background: #0d1a08; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
-#ensaio-loading.open { display: flex; }
-.ensaio-loading-icon { font-size: 52px; animation: ensaio-pulse 1.6s ease-in-out infinite; }
-.ensaio-loading-title { font-family: 'Instrument Serif', serif; font-size: 24px; color: #fff; }
-.ensaio-loading-msg { font-size: 13px; color: rgba(255,255,255,0.4); min-height: 20px; transition: opacity 0.3s; }
-.ensaio-loading-dots { display: flex; gap: 7px; margin-top: 6px; }
-.ensaio-loading-dot { width: 7px; height: 7px; border-radius: 50%; background: #5DBB3A; animation: ensaio-dot 1.2s ease-in-out infinite; }
-.ensaio-loading-dot:nth-child(2) { animation-delay: 0.2s; }
-.ensaio-loading-dot:nth-child(3) { animation-delay: 0.4s; }
-#ensaio-error { display: none; position: fixed; inset: 0; z-index: 600; background: #0d1a08; flex-direction: column; align-items: center; justify-content: center; padding: 40px 28px; text-align: center; gap: 18px; overflow-y: auto; }
-#ensaio-error.open { display: flex; }
-.ensaio-error-icon { font-size: 52px; }
-.ensaio-error-title { font-family: 'Instrument Serif', serif; font-size: 28px; color: #fff; }
-.ensaio-error-desc { font-size: 15px; color: rgba(255,255,255,0.5); max-width: 360px; line-height: 1.6; }
-.ensaio-error-box { width: 100%; max-width: 440px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,80,80,0.3); border-radius: 14px; padding: 18px 20px; font-family: monospace; font-size: 12px; color: #F87171; text-align: left; word-break: break-all; white-space: pre-wrap; line-height: 1.6; max-height: 220px; overflow-y: auto; }
-.ensaio-error-vini { width: 100%; max-width: 440px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 14px 18px; font-size: 13px; color: rgba(255,255,255,0.35); line-height: 1.5; }
-.ensaio-error-back { margin-top: 4px; padding: 13px 32px; background: rgba(93,187,58,0.15); border: 1px solid rgba(93,187,58,0.3); color: #5DBB3A; border-radius: 99px; font-size: 15px; font-family: 'DM Sans', sans-serif; cursor: pointer; transition: all 0.15s; }
-.ensaio-error-back:hover { background: rgba(93,187,58,0.25); }
-#ensaio-menu { display: none; position: fixed; inset: 0; z-index: 700; background: rgba(0,0,0,0.6); align-items: flex-end; justify-content: center; }
-#ensaio-menu.open { display: flex; }
-.ensaio-menu-sheet { background: #111d0b; border-radius: 22px 22px 0 0; width: 100%; max-width: 600px; padding: 18px 16px 40px; max-height: 75vh; overflow-y: auto; }
-.ensaio-menu-handle { width: 36px; height: 4px; background: rgba(255,255,255,0.15); border-radius: 2px; margin: 0 auto 16px; }
-.ensaio-menu-title { font-family: 'Instrument Serif', serif; font-size: 20px; color: #fff; margin-bottom: 14px; padding: 0 4px; }
-.ensaio-menu-item { display: flex; align-items: center; gap: 14px; padding: 13px 10px; border-radius: 12px; cursor: pointer; transition: background 0.12s; }
-.ensaio-menu-item:hover { background: rgba(255,255,255,0.06); }
-.ensaio-menu-item.active { background: rgba(93,187,58,0.12); }
-.ensaio-menu-num { width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.4); font-size: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.ensaio-menu-item.active .ensaio-menu-num { background: rgba(93,187,58,0.2); color: #5DBB3A; }
-.ensaio-menu-info { flex: 1; }
-.ensaio-menu-nome { font-size: 15px; font-weight: 500; color: #fff; }
-.ensaio-menu-meta { font-size: 12px; color: rgba(255,255,255,0.35); margin-top: 2px; }
-.ensaio-menu-playing { color: #5DBB3A; font-size: 14px; }
-#holyrics-fs { display: none; position: fixed; inset: 0; z-index: 500; background: #000; }
-#holyrics-iframe { position: absolute; top: 0; left: 0; width: 100%; height: calc(100% - 48px); border: none; display: block; }
-.holyrics-bar { position: fixed; bottom: 0; left: 0; right: 0; height: 48px; background: rgba(5,10,3,.97); backdrop-filter: blur(12px); border-top: 1px solid rgba(255,255,255,.07); display: flex; align-items: center; justify-content: space-between; padding: 0 20px; z-index: 510; }
-
-.toast { display: none; position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: rgba(255,255,255,0.15); backdrop-filter: blur(12px); color: #fff; padding: 10px 20px; border-radius: 99px; font-size: 13px; z-index: 400; white-space: nowrap; max-width: 90vw; text-align: center; border: 0.5px solid rgba(255,255,255,0.2); }
+.toast { display: none; position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: rgba(255,255,255,0.15); backdrop-filter: blur(12px); color: #fff; padding: 10px 20px; border-radius: 99px; font-size: 13px; z-index: 900; white-space: normal; max-width: 90vw; text-align: center; border: 0.5px solid rgba(255,255,255,0.2); }
 .toast.show { display: block; }
 .toast.erro { background: rgba(139,32,32,0.8); }
 
-@keyframes ensaio-pulse { 0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.1);opacity:0.75;} }
-@keyframes ensaio-dot { 0%,80%,100%{transform:scale(0.6);opacity:0.4;}40%{transform:scale(1);opacity:1;} }
-@media (min-width: 600px) {
-  .ensaio-btn-nav { width: 64px; height: 96px; font-size: 30px; }
-  .ensaio-btn-close, .ensaio-btn-menu { width: 50px; height: 50px; font-size: 20px; }
-}
+/* ═══ ABA AGENDA ═══ */
+#panel-agenda { position: fixed; inset: 0; z-index: 1; background: #0d0d0d; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-top: 56px; padding-bottom: 96px; }
+#panel-agenda.active { display: block; }
+.ag-wrap { max-width: 600px; margin: 0 auto; }
+.ag-head { display: flex; align-items: baseline; justify-content: space-between; padding: 18px 16px 4px; }
+.ag-head h1 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 28px; }
+.ag-head span { font-size: 12px; color: rgba(255,255,255,.6); }
+.ag-card { margin: 8px 16px 0; padding: 16px; border-radius: 16px; background: rgba(255,255,255,.06); border: .5px solid rgba(255,255,255,.12); }
+.ag-top { display: flex; gap: 14px; align-items: center; }
+.ag-day { min-width: 44px; text-align: center; }
+.ag-day b { display: block; font-size: 34px; font-weight: 500; line-height: 1; }
+.ag-day i { display: block; font-style: normal; font-size: 12px; font-weight: 600; color: #F07070; margin-top: 3px; }
+.ag-eyebrow { font-size: 10px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+.ag-top .ag-eyebrow { font-size: 11px; }
+.ag-date { font-size: 16px; font-weight: 500; }
+.ag-sep { height: .5px; background: rgba(255,255,255,.12); margin: 14px 0 6px; }
+.ag-line { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.ag-line svg { flex-shrink: 0; }
+.ag-line .lbl { font-size: 14px; color: rgba(255,255,255,.75); }
+.ag-line .hr { font-size: 22px; font-weight: 600; }
+.ag-line .sp { flex: 1; }
+.ag-btn-alt { height: 44px; padding: 0 16px; display: inline-flex; align-items: center; gap: 6px; border-radius: 99px; font: 600 13px 'DM Sans', sans-serif; color: #9DDF5F; background: rgba(93,187,58,.12); border: .5px solid rgba(93,187,58,.5); cursor: pointer; }
+.ag-rep { margin-top: 8px; }
+.ag-empty { margin: 6px 0 14px; font-size: 13px; color: rgba(255,255,255,.7); }
+.ag-song { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: .5px solid rgba(255,255,255,.07); font-size: 14px; }
+.ag-song:last-of-type { border-bottom: 0; }
+.ag-song .n { width: 18px; font-size: 12px; color: rgba(255,255,255,.5); }
+.ag-song .nm { flex: 1; min-width: 0; }
+.ag-song .tm { font-size: 11px; font-weight: 600; color: #9DDF5F; background: rgba(93,187,58,.12); padding: 3px 9px; border-radius: 99px; }
+.ag-min { margin-top: 8px; font-size: 12px; color: rgba(255,255,255,.6); }
+.ag-btn-main { width: 100%; height: 48px; margin-top: 10px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 12px; background: #fff; color: #0d0d0d; font: 600 14px 'DM Sans', sans-serif; cursor: pointer; }
+.ag-btn-main.sec { background: rgba(255,255,255,.08); border: .5px solid rgba(255,255,255,.28); color: #fff; font-weight: 500; }
+.ag-next-title { padding: 22px 16px 6px; }
+.ag-next { display: flex; align-items: center; gap: 14px; padding: 10px 16px; min-height: 56px; border-top: .5px solid rgba(255,255,255,.07); cursor: pointer; }
+.ag-next:last-child { border-bottom: .5px solid rgba(255,255,255,.07); }
+.ag-next .ag-day b { font-size: 20px; }
+.ag-next .ag-day i { font-size: 11px; margin-top: 2px; }
+.ag-next .t { font-size: 14px; font-weight: 500; }
+.ag-next .s { font-size: 12px; color: rgba(255,255,255,.6); }
+.ag-sub { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px 20px; background: linear-gradient(to top, #0d0d0d 70%, rgba(13,13,13,0)); z-index: 5; }
+.ag-sub .ag-btn-main { max-width: 568px; margin: 0 auto; background: rgba(255,255,255,.1); border: .5px solid rgba(255,255,255,.28); color: #fff; font-weight: 500; }
+
+.sheet-bg { display: none; position: fixed; inset: 0; z-index: 800; background: rgba(0,0,0,.62); align-items: flex-end; justify-content: center; }
+.sheet-bg.open { display: flex; }
+.sheet { background: #161616; border-radius: 22px 22px 0 0; width: 100%; max-width: 600px; padding: 10px 18px 28px; max-height: 92vh; overflow-y: auto; border: .5px solid rgba(255,255,255,.12); border-bottom: 0; }
+.sheet-handle { width: 36px; height: 4px; background: rgba(255,255,255,.18); border-radius: 2px; margin: 0 auto 14px; }
+.sh-title { font-family: 'Instrument Serif', serif; font-size: 24px; }
+.sh-sub { font-size: 13px; color: rgba(255,255,255,.65); margin-top: 2px; }
+.sh-stepper { display: flex; align-items: center; justify-content: center; gap: 22px; margin: 22px 0 14px; }
+.sh-stepper button { width: 52px; height: 52px; border-radius: 50%; border: .5px solid rgba(255,255,255,.28); background: rgba(255,255,255,.08); color: #fff; font-size: 24px; cursor: pointer; }
+.sh-stepper .v { font-size: 44px; font-weight: 600; min-width: 130px; text-align: center; font-variant-numeric: tabular-nums; }
+.sh-chips { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.sh-chip { height: 40px; padding: 0 16px; border-radius: 99px; border: .5px solid rgba(255,255,255,.25); background: transparent; color: rgba(255,255,255,.8); font: 500 13px 'DM Sans', sans-serif; cursor: pointer; }
+.sh-chip.on { background: rgba(255,255,255,.18); color: #fff; border-color: rgba(255,255,255,.5); }
+.sh-seg { display: flex; margin-top: 18px; padding: 3px; border-radius: 12px; background: rgba(255,255,255,.07); }
+.sh-seg button { flex: 1; height: 44px; border: 0; border-radius: 10px; background: transparent; color: rgba(255,255,255,.75); font: 500 13px 'DM Sans', sans-serif; cursor: pointer; }
+.sh-seg button.on { background: rgba(255,255,255,.18); color: #fff; font-weight: 600; }
+.sh-save { width: 100%; height: 50px; margin-top: 18px; border: 0; border-radius: 12px; background: #7BBF45; color: #0d0d0d; font: 600 15px 'DM Sans', sans-serif; cursor: pointer; }
+.sh-save:disabled { opacity: .4; cursor: not-allowed; }
+.sh-note { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 14px; font-size: 11px; color: rgba(255,255,255,.6); }
+.sh-label { display: block; margin: 16px 0 6px; font-size: 10px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+.sh-input, .sh-text { width: 100%; border-radius: 12px; border: .5px solid rgba(255,255,255,.22); background: rgba(255,255,255,.06); color: #fff; font: 400 15px 'DM Sans', sans-serif; padding: 12px 14px; outline: none; }
+.sh-text { min-height: 230px; resize: vertical; line-height: 1.5; }
+.sh-input:focus, .sh-text:focus { border-color: rgba(255,255,255,.55); }
+.im-row { display: flex; align-items: flex-start; gap: 8px; padding: 10px 0; border-bottom: .5px solid rgba(255,255,255,.08); }
+.im-num { width: 18px; padding-top: 12px; font-size: 12px; color: rgba(255,255,255,.5); }
+.im-main { flex: 1; min-width: 0; }
+.im-main .sh-input { padding: 9px 12px; font-size: 14px; }
+.im-st { margin-top: 6px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: 12px; }
+.im-chip { padding: 3px 9px; border-radius: 99px; font-size: 11px; font-weight: 600; }
+.im-chip.ok { color: #9DDF5F; background: rgba(93,187,58,.14); }
+.im-chip.new { color: #F5C451; background: rgba(245,196,81,.14); }
+.im-chip.ask { color: #F5C451; background: rgba(245,196,81,.14); }
+.im-mini { height: 32px; padding: 0 12px; border-radius: 99px; border: .5px solid rgba(255,255,255,.3); background: rgba(255,255,255,.08); color: #fff; font: 500 12px 'DM Sans', sans-serif; cursor: pointer; }
+.im-tom { width: 62px; text-align: center; padding: 9px 4px; }
+.im-x { width: 36px; height: 40px; border: 0; background: transparent; color: rgba(255,255,255,.5); font-size: 20px; cursor: pointer; }
+.sh-switch { display: flex; align-items: center; gap: 12px; margin-top: 16px; font-size: 13px; }
+.sh-switch span { flex: 1; }
+.sw { width: 46px; height: 28px; border: 0; border-radius: 99px; background: rgba(255,255,255,.2); position: relative; cursor: pointer; flex-shrink: 0; }
+.sw::after { content: ''; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: left .15s; }
+.sw.on { background: #7BBF45; }
+.sw.on::after { left: 21px; }
+.cal-link { display: flex; align-items: center; gap: 8px; margin-top: 8px; min-height: 48px; padding: 0 6px 0 14px; border-radius: 12px; background: rgba(255,255,255,.04); border: .5px solid rgba(255,255,255,.14); }
+.cal-link span { flex: 1; font-size: 12px; color: rgba(255,255,255,.7); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cal-link button { height: 40px; padding: 0 14px; border: 0; border-radius: 8px; background: rgba(255,255,255,.12); color: #fff; font: 600 12px 'DM Sans', sans-serif; cursor: pointer; }
+.sh-p { margin: 6px 0 16px; font-size: 13px; line-height: 1.55; color: rgba(255,255,255,.7); }
+
 </style>
 </head>
 <body>
@@ -641,7 +649,7 @@ body::after {
   <div class="other-nav-pills">
     <button class="other-nav-pill" onclick="showTab('repertorio',this)">Músicas</button>
     <button class="other-nav-pill" onclick="showTab('cultos',this)">Cultos</button>
-    <button class="other-nav-pill" onclick="showTab('ensaio',this)">🎸 Ensaio</button>
+    <button class="other-nav-pill" onclick="showTab('agenda',this)">Agenda</button>
   </div>
 </nav>
 
@@ -655,7 +663,7 @@ body::after {
       <div class="cf-nav-pills">
         <button class="cf-nav-pill active" onclick="showTab('repertorio',this)">Músicas</button>
         <button class="cf-nav-pill" onclick="showTab('cultos',this)">Cultos</button>
-        <button class="cf-nav-pill" onclick="showTab('ensaio',this)">🎸 Ensaio</button>
+        <button class="cf-nav-pill" onclick="showTab('agenda',this)">Agenda</button>
       </div>
     </div>
     <div class="cf-search-row">
@@ -757,68 +765,17 @@ body::after {
   </div>
 </div>
 
-<!-- PAINEL ENSAIO -->
-<div id="panel-ensaio" class="panel">
-  <div class="ensaio-choice-row">
-    <button class="ensaio-choice-card" id="choice-instrumentista" onclick="selecionarPerfil('instrumentista')">
-      <span class="ensaio-choice-icon">🎸</span>
-      <span class="ensaio-choice-lbl">Instrumentista</span>
-      <span class="ensaio-choice-sub">Cifras do culto</span>
-    </button>
-    <button class="ensaio-choice-card" id="choice-vocalista" onclick="selecionarPerfil('vocalista')">
-      <span class="ensaio-choice-icon">🎤</span>
-      <span class="ensaio-choice-lbl">Vocalista</span>
-      <span class="ensaio-choice-sub">Letras ao vivo</span>
-    </button>
-  </div>
-  <div id="ensaio-instrumentista-area" style="display:none;">
-    <div class="ensaio-culto-info" id="ensaio-culto-info"></div>
-    <div id="ensaio-song-list"></div>
-  </div>
+<!-- PAINEL AGENDA -->
+<div id="panel-agenda" class="panel">
+  <div class="ag-wrap" id="agenda-body"></div>
+  <div class="ag-sub"><button class="ag-btn-main" onclick="abrirCalendario()">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Assinar calendário da banda</button></div>
 </div>
 
 </div><!-- /content -->
 
-<!-- ENSAIO UI -->
-<div id="ensaio-fs"><iframe id="ensaio-iframe" allowfullscreen></iframe><div id="ensaio-no-cifra-msg" class="ensaio-no-cifra" style="display:none;"></div></div>
-<div id="ensaio-bar">
-  <button class="ensaio-bar-btn close" onclick="fecharEnsaio()">✕</button>
-  <button class="ensaio-bar-btn" id="ensaio-prev" onclick="navegarEnsaio(-1)">‹</button>
-  <div class="ensaio-bar-nome" id="ensaio-bar-nome"></div>
-  <button class="ensaio-bar-btn" id="ensaio-next" onclick="navegarEnsaio(1)">›</button>
-  <button class="ensaio-bar-btn menu" onclick="abrirMenuEnsaio()">☰</button>
-</div>
-
-<div id="holyrics-fs">
-  <iframe id="holyrics-iframe" src=""></iframe>
-  <div class="holyrics-bar">
-    <button onclick="fecharHolyrics()" style="background:none;border:none;color:rgba(255,255,255,.5);font-size:14px;cursor:pointer;font-family:'DM Sans',sans-serif;padding:8px 0;">✕ Fechar</button>
-    <div style="font-size:11px;color:rgba(255,255,255,.25);background:rgba(255,255,255,.06);padding:3px 10px;border-radius:99px;">Holyrics ao vivo</div>
-  </div>
-</div>
-
-<div id="ensaio-menu" onclick="if(event.target===this)fecharMenuEnsaio()">
-  <div class="ensaio-menu-sheet">
-    <div class="ensaio-menu-handle"></div>
-    <div class="ensaio-menu-title">Setlist</div>
-    <div id="ensaio-menu-list"></div>
-  </div>
-</div>
-
-<div id="ensaio-loading">
-  <div class="ensaio-loading-icon">🎸</div>
-  <div class="ensaio-loading-title">Preparando o ensaio…</div>
-  <div class="ensaio-loading-msg" id="ensaio-loading-msg">Carregando…</div>
-  <div class="ensaio-loading-dots"><div class="ensaio-loading-dot"></div><div class="ensaio-loading-dot"></div><div class="ensaio-loading-dot"></div></div>
-</div>
-
-<div id="ensaio-error">
-  <div class="ensaio-error-icon">😬</div>
-  <div class="ensaio-error-title">Algo deu errado</div>
-  <div class="ensaio-error-desc">Não foi possível carregar o ensaio. Manda esse erro pro Vinicius 👇</div>
-  <div class="ensaio-error-box" id="ensaio-error-box"></div>
-  <div class="ensaio-error-vini">📲 Vinicius, copia o erro acima e me manda!</div>
-  <button class="ensaio-error-back" onclick="fecharErroEnsaio()">← Voltar</button>
+<div id="sheet-bg" class="sheet-bg" onclick="if(event.target===this)fecharSheet()">
+  <div class="sheet"><div class="sheet-handle"></div><div id="sheet-body"></div></div>
 </div>
 
 <div id="toast" class="toast"></div>
@@ -962,6 +919,8 @@ async function carregarDados() {
     cultos  = parseCSVCultos(c);
     renderMusicas();
     renderCultos();
+    renderAgenda();
+    carregarConfigAgenda();
   } catch(e) {
     toast('Erro ao carregar planilha.', true);
   }
@@ -1703,85 +1662,414 @@ function showTab(id, btn) {
     document.querySelectorAll('.other-nav-pill').forEach(p => {
       const t = p.textContent.toLowerCase();
       if (id === 'cultos' && t.includes('culto')) p.classList.add('active');
-      if (id === 'ensaio' && t.includes('ensaio')) p.classList.add('active');
+      if (id === 'agenda' && t.includes('agenda')) p.classList.add('active');
     });
-    if (id === 'ensaio') renderEnsaioTab();
+    if (id === 'agenda') { renderAgenda(); carregarConfigAgenda(); }
     if (id === 'cultos') renderCultos();
   }
 }
 
 // ═══════════════════════════════════════
-// ENSAIO
+// AGENDA
 // ═══════════════════════════════════════
-const HOLYRICS_URL = 'http://10.10.10.38:8060/view/standard';
-const LOADING_MSGS=['Afinando as cordas…','Buscando cifras no Drive…','Preparando o setlist…','Quase lá…','Carregando partituras…','Chegando já…'];
-let ensaioMusicas=[],ensaioIdx=0,ensaioWakeLock=null,loadingMsgInterval=null;
-let touchStartX=0,touchStartY=0,ensaioPerfil=null;
+// ← Cole aqui a URL do Apps Script (a que termina em /exec). Veja o arquivo LEIA-ME.md
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzt511a7Bea7pq_BPdAwHrTOJPILAKEvrqn4kEl9svkQYcuza9N5agTnuQHruahyeIgIg/exec';
 
-function renderEnsaioTab(){document.getElementById('ensaio-instrumentista-area').style.display='none';document.querySelectorAll('.ensaio-choice-card').forEach(c=>c.classList.remove('selected'));ensaioPerfil=null;}
-function selecionarPerfil(perfil){
-  ensaioPerfil=perfil;document.querySelectorAll('.ensaio-choice-card').forEach(c=>c.classList.remove('selected'));
-  document.getElementById('choice-'+perfil).classList.add('selected');
-  if(perfil==='vocalista'){abrirHolyrics();return;}
-  document.getElementById('ensaio-instrumentista-area').style.display='block';renderSongList();
+const ENSAIO_PADRAO = '09:00';
+const CULTO_PADRAO  = '10:30';
+const MESES     = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const MESES_ABR = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const COR_MES   = ['#4FC3A8','#6FA8F0','#9DDF5F','#E8C44F','#F0A04F','#F07070','#F07070','#E8708F','#B08AF0','#F0A04F','#6FA8F0','#F07070'];
+
+let agendaCfg = { ensaioPadrao: ENSAIO_PADRAO, culto: CULTO_PADRAO, overrides: {}, extras: [] };
+
+// ── helpers ──
+function ymd(d) { return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+function fromYmd(s) { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); }
+function ymdParaBR(s) { const [y,m,d] = s.split('-'); return d + '/' + m + '/' + y.slice(2); }
+function fmtHora(h) { const m = /^(\d{1,2}):(\d{2})/.exec(h || ''); return m ? (parseInt(m[1],10) + ':' + m[2]) : (h || ''); }
+function normHora(h) { const m = /^(\d{1,2}):(\d{2})/.exec(h || ''); return m ? m[1].padStart(2,'0') + ':' + m[2] : null; }
+function diaLongo(d) { return ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'][d.getDay()] + ', ' + d.getDate() + ' de ' + MESES[d.getMonth()]; }
+function proximosDomingos(n) {
+  const d = new Date(); d.setHours(0,0,0,0);
+  d.setDate(d.getDate() + ((7 - d.getDay()) % 7));
+  const out = [];
+  for (let i = 0; i < n; i++) { out.push(new Date(d)); d.setDate(d.getDate() + 7); }
+  return out;
 }
-function renderSongList(){
-  const infoEl=document.getElementById('ensaio-culto-info'),listEl=document.getElementById('ensaio-song-list');
-  if(!cultos.length){infoEl.textContent='';listEl.innerHTML='<div class="ensaio-no-culto">Nenhum culto registrado ainda.</div>';return;}
-  const c=cultos[0];
-  infoEl.innerHTML='<strong>'+esc(c.data)+'</strong> &middot; '+c.musicas.length+' m&uacute;sica'+(c.musicas.length!==1?'s':'')+' &middot; '+(esc(c.ministra)||'&mdash;');
-  ensaioMusicas=c.musicas.map(m=>{const info=musicas.find(x=>x.nome.toLowerCase()===m.nome.toLowerCase());const cStr=info?.cifra||'';return{nome:m.nome,artista:info?.artista||'',tom:m.tom||'',driveId:extrairDriveId(cStr),linksExternos:extrairLinksExternos(cStr)};});
-  listEl.innerHTML=ensaioMusicas.map((m,i)=>`<button class="ensaio-song-btn" onclick="abrirCifra(${i})"><div class="ensaio-song-num">${i+1}.<\/div><div class="ensaio-song-info"><div class="ensaio-song-name">${esc(m.nome)}<\/div>${m.artista?`<div class="ensaio-song-artist">${esc(m.artista)}</div>`:''}<\/div>${m.tom?`<div class="ensaio-song-tom">${esc(m.tom)}</div>`:''}<div class="ensaio-song-arrow">&#x203a;<\/div><\/button>`).join('');
+function cultoDaData(dt) { const k = ymd(dt); return cultos.find(c => ymd(parseDataBR(c.data)) === k); }
+function musicasDoCulto(c) { return c ? c.musicas.filter(m => m.nome && m.nome.trim() !== '-') : []; }
+function ensaioDaData(k) { return agendaCfg.overrides[k] || agendaCfg.ensaioPadrao; }
+
+// ── comunicação com o Apps Script ──
+async function carregarConfigAgenda() {
+  if (!APPS_SCRIPT_URL) return;
+  try {
+    const r = await fetch(APPS_SCRIPT_URL + '?action=config').then(x => x.json());
+    if (r && r.ok && r.config) {
+      agendaCfg = {
+        ensaioPadrao: normHora(r.config.ensaioPadrao) || ENSAIO_PADRAO,
+        culto: normHora(r.config.culto) || CULTO_PADRAO,
+        overrides: r.config.overrides || {},
+        extras: r.config.extras || []
+      };
+      renderAgenda();
+    }
+  } catch (e) { /* segue com os padrões */ }
 }
-function abrirCifra(idx){ensaioIdx=idx;mostrarLoadingEnsaio();setTimeout(()=>{esconderLoadingEnsaio();abrirEnsaioFs();},1200);}
-function abrirHolyrics(){document.getElementById('holyrics-iframe').src=HOLYRICS_URL;document.getElementById('holyrics-fs').style.display='block';document.body.style.overflow='hidden';if('wakeLock'in navigator)navigator.wakeLock.request('screen').then(wl=>ensaioWakeLock=wl).catch(()=>{});}
-function fecharHolyrics(){document.getElementById('holyrics-fs').style.display='none';document.getElementById('holyrics-iframe').src='';document.body.style.overflow='';if(ensaioWakeLock){ensaioWakeLock.release().catch(()=>{});ensaioWakeLock=null;}document.querySelectorAll('.ensaio-choice-card').forEach(c=>c.classList.remove('selected'));ensaioPerfil=null;}
-function extrairDriveId(s){if(!s)return null;const urls=s.match(/https?:\/\/[^\s]+/g)||[];for(const u of urls){const m=u.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);if(m)return m[1];}return null;}
-function extrairLinksExternos(s){if(!s)return[];return(s.match(/https?:\/\/[^\s]+/g)||[]).filter(u=>!u.includes('drive.google.com/file'));}
-function mostrarLoadingEnsaio(){const el=document.getElementById('ensaio-loading-msg');let i=0;el.textContent=LOADING_MSGS[0];el.style.opacity='1';loadingMsgInterval=setInterval(()=>{el.style.opacity='0';setTimeout(()=>{i=(i+1)%LOADING_MSGS.length;el.textContent=LOADING_MSGS[i];el.style.opacity='1';},250);},900);document.getElementById('ensaio-loading').classList.add('open');}
-function esconderLoadingEnsaio(){clearInterval(loadingMsgInterval);document.getElementById('ensaio-loading').classList.remove('open');}
-async function abrirEnsaioFs(){
-  document.getElementById('ensaio-fs').classList.add('open');document.getElementById('ensaio-bar').classList.add('open');document.body.style.overflow='hidden';
-  renderEnsaioSlide();
-  try{if('wakeLock'in navigator)ensaioWakeLock=await navigator.wakeLock.request('screen');}catch(e){}
-  document.getElementById('ensaio-fs').addEventListener('touchstart',onEnsaioTouchStart,{passive:true});
-  document.getElementById('ensaio-fs').addEventListener('touchend',onEnsaioTouchEnd,{passive:true});
+
+function getSenha() { try { return localStorage.getItem('rs_senha') || ''; } catch (e) { return ''; } }
+function setSenha(s) { try { if (s) localStorage.setItem('rs_senha', s); else localStorage.removeItem('rs_senha'); } catch (e) {} }
+
+async function api(body, senha) {
+  if (!APPS_SCRIPT_URL) throw new Error('Apps Script ainda não configurado.');
+  const res = await fetch(APPS_SCRIPT_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(Object.assign({}, body, { senha: senha !== undefined ? senha : getSenha() }))
+  });
+  return res.json();
 }
-function fecharEnsaio(){
-  document.getElementById('ensaio-fs').classList.remove('open');document.getElementById('ensaio-bar').classList.remove('open');
-  document.getElementById('ensaio-iframe').src='';document.getElementById('ensaio-no-cifra-msg').style.display='none';
-  document.body.style.overflow='';fecharMenuEnsaio();
-  if(ensaioWakeLock){ensaioWakeLock.release().catch(()=>{});ensaioWakeLock=null;}
-  document.getElementById('ensaio-fs').removeEventListener('touchstart',onEnsaioTouchStart);
-  document.getElementById('ensaio-fs').removeEventListener('touchend',onEnsaioTouchEnd);
+
+function exigirLider(fn) {
+  if (!APPS_SCRIPT_URL) { toast('Falta configurar o Apps Script (veja o LEIA-ME).', true); return; }
+  if (getSenha()) { fn(); return; }
+  abrirLogin(fn);
 }
-function renderEnsaioSlide(){
-  const m=ensaioMusicas[ensaioIdx],total=ensaioMusicas.length,iframe=document.getElementById('ensaio-iframe'),noMsg=document.getElementById('ensaio-no-cifra-msg');
-  const nome=m.nome.length>28?m.nome.slice(0,26)+'…':m.nome;
-  document.getElementById('ensaio-bar-nome').textContent=nome;
-  document.getElementById('ensaio-prev').disabled=ensaioIdx===0;
-  document.getElementById('ensaio-next').disabled=ensaioIdx===total-1;
-  if(m.driveId){iframe.src='https://drive.google.com/file/d/'+m.driveId+'/preview?rm=minimal';iframe.style.display='block';noMsg.style.display='none';}
-  else{iframe.src='';iframe.style.display='none';let html='<div class="icon">&#127925;</div><div>'+esc(m.nome)+'</div>';if(m.linksExternos.length)html+=m.linksExternos.map(u=>'<a href="'+esc(u)+'" class="ensaio-ext-link" target="_blank" rel="noopener">&#8599; Abrir cifra externa</a>').join('');else html+='<div style="font-size:13px;opacity:0.6;">Sem cifra cadastrada.</div>';noMsg.innerHTML=html;noMsg.style.display='flex';}
+
+// ── sheets (painéis que sobem de baixo) ──
+function abrirSheet(html) {
+  document.getElementById('sheet-body').innerHTML = html;
+  document.getElementById('sheet-bg').classList.add('open');
+  document.body.style.overflow = 'hidden';
 }
-function navegarEnsaio(dir){const n=ensaioIdx+dir;if(n<0||n>=ensaioMusicas.length)return;ensaioIdx=n;renderEnsaioSlide();}
-function onEnsaioTouchStart(e){touchStartX=e.touches[0].clientX;touchStartY=e.touches[0].clientY;}
-function onEnsaioTouchEnd(e){if(e.touches.length>0)return;const dx=e.changedTouches[0].clientX-touchStartX,dy=e.changedTouches[0].clientY-touchStartY;if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>55)navegarEnsaio(dx<0?1:-1);}
-document.addEventListener('keydown',e=>{
-  if(document.getElementById('ensaio-fs').classList.contains('open')){
-    if(e.key==='ArrowRight'||e.key==='ArrowDown')navegarEnsaio(1);
-    if(e.key==='ArrowLeft'||e.key==='ArrowUp')navegarEnsaio(-1);
-    if(e.key==='Escape')fecharEnsaio();
+function fecharSheet() {
+  document.getElementById('sheet-bg').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ── tela principal ──
+function renderAgenda() {
+  const el = document.getElementById('agenda-body');
+  if (!el) return;
+  const doms = proximosDomingos(4);
+  const d0 = doms[0], k0 = ymd(d0);
+  const c0 = cultoDaData(d0);
+  const songs = musicasDoCulto(c0);
+  const relogio = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+
+  let h = '<div class="ag-head"><h1>Agenda</h1><span>' + MESES[d0.getMonth()] + ' ' + d0.getFullYear() + '</span></div>';
+  h += '<section class="ag-card">';
+  h += '<div class="ag-top"><div class="ag-day"><b>' + d0.getDate() + '</b><i style="color:' + COR_MES[d0.getMonth()] + '">' + MESES_ABR[d0.getMonth()] + '</i></div>';
+  h += '<div><div class="ag-eyebrow">Próximo domingo</div><div class="ag-date">' + diaLongo(d0) + '</div></div></div>';
+  h += '<div class="ag-sep"></div>';
+  h += '<div class="ag-line">' + relogio + '<span class="lbl">Ensaio</span><span class="hr">' + fmtHora(ensaioDaData(k0)) + '</span><span class="sp"></span>';
+  h += '<button class="ag-btn-alt" onclick="exigirLider(()=>abrirHorario(\'' + k0 + '\'))"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg>Alterar</button></div>';
+  h += '<div class="ag-line">' + relogio + '<span class="lbl">Culto</span><span class="hr">' + fmtHora(agendaCfg.culto) + '</span></div>';
+  h += '<div class="ag-sep" style="margin:8px 0 14px"></div>';
+  h += '<div class="ag-eyebrow">Repertório</div>';
+  if (songs.length) {
+    h += '<div class="ag-rep">' + songs.map((m, i) =>
+      '<div class="ag-song"><span class="n">' + (i+1) + '</span><span class="nm">' + esc(m.nome) + '</span>' + (m.tom ? '<span class="tm">' + esc(m.tom) + '</span>' : '') + '</div>').join('') + '</div>';
+    if (c0 && c0.ministra && c0.ministra !== '-') h += '<div class="ag-min">Ministro(a): ' + esc(c0.ministra) + '</div>';
+    h += '<button class="ag-btn-main sec" onclick="exigirLider(abrirImportar)">Substituir pelo texto do WhatsApp</button>';
+  } else {
+    h += '<p class="ag-empty">Ainda sem repertório. Quando o(a) ministro(a) mandar a mensagem do WhatsApp, é só colar aqui.</p>';
+    h += '<button class="ag-btn-main" style="margin-top:0" onclick="exigirLider(abrirImportar)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4V5z"/></svg>Importar mensagem do WhatsApp</button>';
   }
-});
-function abrirMenuEnsaio(){
-  document.getElementById('ensaio-menu-list').innerHTML=ensaioMusicas.map((m,i)=>`<div class="ensaio-menu-item ${i===ensaioIdx?'active':''}" onclick="irParaMusica(${i})"><div class="ensaio-menu-num">${i+1}<\/div><div class="ensaio-menu-info"><div class="ensaio-menu-nome">${esc(m.nome)}<\/div><div class="ensaio-menu-meta">${m.artista||''}${m.tom?' &middot; Tom '+esc(m.tom):''}<\/div><\/div>${i===ensaioIdx?'<div class="ensaio-menu-playing">&#9654;<\/div>':''}<\/div>`).join('');
-  document.getElementById('ensaio-menu').classList.add('open');
+  h += '</section>';
+
+  h += '<div class="ag-eyebrow ag-next-title">Próximos domingos</div>';
+  doms.slice(1).forEach(d => {
+    const k = ymd(d), n = musicasDoCulto(cultoDaData(d)).length;
+    h += '<div class="ag-next" onclick="exigirLider(()=>abrirHorario(\'' + k + '\'))"><div class="ag-day"><b>' + d.getDate() + '</b><i style="color:' + COR_MES[d.getMonth()] + '">' + MESES_ABR[d.getMonth()] + '</i></div>';
+    h += '<div><div class="t">Ensaio ' + fmtHora(ensaioDaData(k)) + ' · Culto ' + fmtHora(agendaCfg.culto) + '</div><div class="s">' + (n ? n + ' músicas' : 'repertório a definir') + '</div></div></div>';
+  });
+  const hojeK = ymd(new Date());
+  const extras = agendaCfg.extras.filter(x => x.data >= hojeK).sort((a, b) => (a.data + a.hora) < (b.data + b.hora) ? -1 : 1);
+  h += '<div class="ag-eyebrow ag-next-title">Ensaios extras</div>';
+  if (!extras.length) h += '<p class="ag-empty" style="margin:0 16px 10px">Nenhum ensaio extra marcado.</p>';
+  extras.forEach(x => {
+    const d = fromYmd(x.data);
+    h += '<div class="ag-next" style="cursor:default"><div class="ag-day"><b>' + d.getDate() + '</b><i style="color:' + COR_MES[d.getMonth()] + '">' + MESES_ABR[d.getMonth()] + '</i></div>' +
+         '<div style="flex:1;min-width:0"><div class="t">' + diaLongo(d).split(',')[0] + ' · ' + fmtHora(x.hora) + '</div>' + (x.obs ? '<div class="s">' + esc(x.obs) + '</div>' : '') + '</div>' +
+         '<button class="im-x" aria-label="Remover ensaio extra" onclick="exigirLider(()=>removerExtra(\'' + x.data + '\',\'' + x.hora + '\'))">×</button></div>';
+  });
+  h += '<div style="padding:12px 16px 0"><button class="ag-btn-main sec" style="margin:0" onclick="exigirLider(abrirExtra)">+ Adicionar ensaio extra</button></div>';
+  el.innerHTML = h;
 }
-function fecharMenuEnsaio(){document.getElementById('ensaio-menu').classList.remove('open');}
-function irParaMusica(idx){ensaioIdx=idx;fecharMenuEnsaio();renderEnsaioSlide();}
-function mostrarErroEnsaio(msg){esconderLoadingEnsaio();document.getElementById('ensaio-error-box').textContent=msg;document.getElementById('ensaio-error').classList.add('open');}
-function fecharErroEnsaio(){document.getElementById('ensaio-error').classList.remove('open');}
+
+// ── ensaios extras (durante a semana) ──
+function abrirExtra() {
+  const amanha = new Date(); amanha.setDate(amanha.getDate() + 1);
+  abrirSheet('<div class="sh-title">Ensaio extra</div><div class="sh-sub">Entra no calendário da banda e no lembrete de quinta.</div>' +
+    '<label class="sh-label" for="ex-data">Dia</label><input id="ex-data" class="sh-input" type="date" value="' + ymd(amanha) + '">' +
+    '<label class="sh-label" for="ex-hora">Horário</label><input id="ex-hora" class="sh-input" type="time" step="900" value="19:30">' +
+    '<label class="sh-label" for="ex-obs">Observação (opcional)</label><input id="ex-obs" class="sh-input" placeholder="Ex.: só vocais, na igreja" maxlength="80">' +
+    '<button class="sh-save" id="ex-save" onclick="salvarExtra()">Adicionar ensaio</button>');
+}
+async function salvarExtra() {
+  const data = document.getElementById('ex-data').value, hora = normHora(document.getElementById('ex-hora').value), obs = document.getElementById('ex-obs').value.trim();
+  if (!data || !hora) { toast('Escolha o dia e o horário.', true); return; }
+  const btn = document.getElementById('ex-save'); btn.disabled = true; btn.textContent = 'Salvando…';
+  try {
+    const r = await api({ action: 'addExtra', data, hora, obs });
+    if (r.code === 'senha') { sessaoExpirou(); return; }
+    if (!r.ok) throw new Error(r.msg || 'erro');
+    agendaCfg.extras = agendaCfg.extras.filter(x => !(x.data === data && x.hora === hora)).concat([{ data, hora, obs }]);
+    renderAgenda(); fecharSheet(); toast('Ensaio extra adicionado.');
+  } catch (e) { btn.disabled = false; btn.textContent = 'Adicionar ensaio'; toast('Não salvou: ' + e.message, true); }
+}
+async function removerExtra(data, hora) {
+  if (!confirm('Remover este ensaio extra?')) return;
+  try {
+    const r = await api({ action: 'delExtra', data, hora });
+    if (r.code === 'senha') { sessaoExpirou(); return; }
+    if (!r.ok) throw new Error(r.msg || 'erro');
+    agendaCfg.extras = agendaCfg.extras.filter(x => !(x.data === data && x.hora === hora));
+    renderAgenda(); toast('Removido.');
+  } catch (e) { toast('Não removeu: ' + e.message, true); }
+}
+
+// ── login de líder ──
+let loginCb = null;
+function abrirLogin(cb) {
+  loginCb = cb;
+  abrirSheet('<div class="sh-title">Área dos líderes</div><div class="sh-sub">Digite a senha da banda. Ela fica salva neste aparelho.</div>' +
+    '<label class="sh-label" for="lg-senha">Senha</label><input id="lg-senha" class="sh-input" type="password" autocomplete="current-password" onkeydown="if(event.key===\'Enter\')fazerLogin()">' +
+    '<button class="sh-save" onclick="fazerLogin()">Entrar</button>');
+  setTimeout(() => { const i = document.getElementById('lg-senha'); if (i) i.focus(); }, 50);
+}
+async function fazerLogin() {
+  const s = document.getElementById('lg-senha').value;
+  if (!s) return;
+  try {
+    const r = await api({ action: 'login' }, s);
+    if (r.ok) { setSenha(s); fecharSheet(); if (loginCb) { const f = loginCb; loginCb = null; f(); } }
+    else toast('Senha incorreta.', true);
+  } catch (e) { toast('Não consegui falar com a planilha.', true); }
+}
+function sessaoExpirou() { setSenha(''); fecharSheet(); toast('Senha incorreta ou trocada. Entre de novo.', true); }
+
+// ── horário do ensaio ──
+let hrState = { k: '', hora: '09:00', escopo: 'data' };
+function abrirHorario(k) {
+  hrState = { k, hora: normHora(ensaioDaData(k)) || '09:00', escopo: 'data' };
+  const d = fromYmd(k);
+  abrirSheet('<div class="sh-title">Horário do ensaio</div><div class="sh-sub">' + diaLongo(d) + '</div>' +
+    '<div class="sh-stepper"><button onclick="horaStep(-30)" aria-label="30 minutos antes">−</button><div class="v" id="hr-val"></div><button onclick="horaStep(30)" aria-label="30 minutos depois">+</button></div>' +
+    '<div class="sh-chips" id="hr-chips">' + ['08:30','09:00','09:30','10:00'].map(h => '<button class="sh-chip" data-h="' + h + '" onclick="horaSet(\'' + h + '\')">' + fmtHora(h) + '</button>').join('') + '</div>' +
+    '<div class="sh-seg"><button id="seg-data" onclick="setEscopo(\'data\')">Só este domingo</button><button id="seg-todos" onclick="setEscopo(\'todos\')">Todos os domingos</button></div>' +
+    '<button class="sh-save" id="hr-save" onclick="salvarHorario()">Salvar horário</button>' +
+    '<div class="sh-note"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Só líderes (Vinicius e Gabi) mudam o horário</div>');
+  atualizarHorarioUI();
+}
+function atualizarHorarioUI() {
+  document.getElementById('hr-val').textContent = fmtHora(hrState.hora);
+  document.querySelectorAll('#hr-chips .sh-chip').forEach(b => b.classList.toggle('on', b.dataset.h === hrState.hora));
+  document.getElementById('seg-data').classList.toggle('on', hrState.escopo === 'data');
+  document.getElementById('seg-todos').classList.toggle('on', hrState.escopo === 'todos');
+}
+function horaStep(delta) {
+  const [h, m] = hrState.hora.split(':').map(Number);
+  let t = Math.max(5 * 60, Math.min(12 * 60, h * 60 + m + delta));
+  hrState.hora = String(Math.floor(t / 60)).padStart(2,'0') + ':' + String(t % 60).padStart(2,'0');
+  atualizarHorarioUI();
+}
+function horaSet(h) { hrState.hora = h; atualizarHorarioUI(); }
+function setEscopo(e) { hrState.escopo = e; atualizarHorarioUI(); }
+async function salvarHorario() {
+  const btn = document.getElementById('hr-save'); btn.disabled = true; btn.textContent = 'Salvando…';
+  try {
+    const r = await api({ action: 'setEnsaio', hora: hrState.hora, escopo: hrState.escopo, data: hrState.k });
+    if (r.code === 'senha') { sessaoExpirou(); return; }
+    if (!r.ok) throw new Error(r.msg || 'erro');
+    if (hrState.escopo === 'todos') {
+      agendaCfg.ensaioPadrao = hrState.hora;
+      const hoje = ymd(new Date());
+      Object.keys(agendaCfg.overrides).forEach(k => { if (k >= hoje) delete agendaCfg.overrides[k]; });
+    } else {
+      agendaCfg.overrides[hrState.k] = hrState.hora;
+    }
+    renderAgenda(); fecharSheet(); toast('Horário salvo. O calendário atualiza sozinho.');
+  } catch (e) {
+    btn.disabled = false; btn.textContent = 'Salvar horário'; toast('Não salvou: ' + e.message, true);
+  }
+}
+
+// ── importar mensagem do WhatsApp ──
+const MES_MAP = { janeiro:0, fevereiro:1, marco:2, abril:3, maio:4, junho:5, julho:6, agosto:7, setembro:8, outubro:9, novembro:10, dezembro:11 };
+let imp = { texto: '', data: '', rows: [], ministro: '', copiar: true };
+
+function norm(s) { return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+function bigramas(s) { const t = ' ' + s + ' '; const o = []; for (let i = 0; i < t.length - 1; i++) o.push(t.slice(i, i + 2)); return o; }
+function dice(a, b) {
+  if (!a || !b) return 0;
+  const A = bigramas(a), B = bigramas(b), cont = {};
+  B.forEach(x => cont[x] = (cont[x] || 0) + 1);
+  let inter = 0;
+  A.forEach(x => { if (cont[x] > 0) { inter++; cont[x]--; } });
+  return 2 * inter / (A.length + B.length);
+}
+function acharMusica(nome) {
+  const n = norm(nome);
+  if (!n) return { tipo: 'nova' };
+  let best = null, bs = 0;
+  for (const m of musicas) {
+    const mn = norm(m.nome);
+    if (mn === n) return { tipo: 'exato', nome: m.nome };
+    let s = dice(n, mn);
+    if (n.length > 3 && mn.length > 3 && (mn.includes(n) || n.includes(mn))) s = Math.max(s, 0.85);
+    if (s > bs) { bs = s; best = m; }
+  }
+  if (best && bs >= 0.6) return { tipo: 'sugerir', nome: best.nome };
+  return { tipo: 'nova' };
+}
+
+function parseMensagem(txt) {
+  const linhas = txt.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  let data = '';
+  const rows = [];
+  const reMusica = /^(\d{1,2})\s*[-–—.)]\s*(.+)$/;
+  const reTom = /^(.*\S)\s+[-–—]\s+([A-G][#b♯♭]?(?:m|maj7|sus4|sus2|7)?(?:\/[A-G][#b♯♭]?)?)$/;
+  for (const l of linhas) {
+    if (/https?:\/\//i.test(l)) continue;
+    const mm = reMusica.exec(l);
+    if (mm) {
+      let nome = mm[2].trim(), tom = '';
+      const t = reTom.exec(nome);
+      if (t) { nome = t[1].trim(); tom = t[2]; }
+      rows.push({ typed: nome, tom });
+      continue;
+    }
+    if (!data) {
+      const d = /(\d{1,2})\s+de\s+([A-Za-zÀ-ÿ]+)/i.exec(l);
+      if (d) {
+        const mes = MES_MAP[norm(d[2])];
+        if (mes !== undefined) {
+          const hoje = new Date(); hoje.setHours(0,0,0,0);
+          let dt = new Date(hoje.getFullYear(), mes, parseInt(d[1], 10));
+          if (dt < new Date(hoje.getTime() - 60 * 86400000)) dt = new Date(hoje.getFullYear() + 1, mes, parseInt(d[1], 10));
+          data = ymd(dt);
+        }
+      }
+    }
+  }
+  if (!data) data = ymd(proximosDomingos(1)[0]);
+  return { data, rows };
+}
+
+function abrirImportar() {
+  abrirSheet('<div class="sh-title">Importar mensagem</div><div class="sh-p">Cole a mensagem que veio no WhatsApp. O app lê a data e as músicas e você confere antes de salvar.</div>' +
+    '<textarea id="imp-texto" class="sh-text" placeholder="LOUVOR DOMINGO | 20 DE DEZEMBRO&#10;1- Música&#10;2- Música - D"></textarea>' +
+    '<button class="sh-save" onclick="impLer()">Ler mensagem</button>');
+}
+function impLer() {
+  const txt = document.getElementById('imp-texto').value;
+  const r = parseMensagem(txt);
+  if (!r.rows.length) { toast('Não encontrei músicas numeradas (ex.: “1- Nome”).', true); return; }
+  imp = { texto: txt, data: r.data, ministro: '', copiar: true, rows: r.rows.map(x => Object.assign({ tom: x.tom, typed: x.typed }, acharMusica(x.typed), { decisao: '' })) };
+  impRender();
+}
+function impNomeFinal(r) {
+  if (r.tipo === 'exato') return r.nome;
+  if (r.tipo === 'sugerir' && r.decisao === 'usar') return r.nome;
+  return r.typed.trim();
+}
+function impEhNova(r) { return !(r.tipo === 'exato' || (r.tipo === 'sugerir' && r.decisao === 'usar')); }
+function impStatus(i) {
+  const r = imp.rows[i];
+  if (r.tipo === 'exato') return '<span class="im-chip ok">✓ na lista</span>';
+  if (r.tipo === 'sugerir' && r.decisao === 'usar') return '<span class="im-chip ok">✓ usando “' + esc(r.nome) + '”</span> <button class="im-mini" onclick="impDecidir(' + i + ',\'\')">trocar</button>';
+  if (r.tipo === 'sugerir' && r.decisao === '') return '<span class="im-chip ask">Parecida: “' + esc(r.nome) + '”</span> <button class="im-mini" onclick="impDecidir(' + i + ',\'usar\')">Usar essa</button> <button class="im-mini" onclick="impDecidir(' + i + ',\'nova\')">É nova</button>';
+  return '<span class="im-chip new">+ Será cadastrada em Músicas</span>';
+}
+function impDecidir(i, d) { imp.rows[i].decisao = d; document.getElementById('im-st-' + i).innerHTML = impStatus(i); impAtualizarBotao(); }
+function impNome(i, v) {
+  const r = imp.rows[i];
+  r.typed = v;
+  const m = acharMusica(v);
+  r.tipo = m.tipo; r.nome = m.nome; r.decisao = '';
+  document.getElementById('im-st-' + i).innerHTML = impStatus(i);
+  impAtualizarBotao();
+}
+function impTom(i, v) { imp.rows[i].tom = v.trim(); }
+function impRemover(i) { imp.rows.splice(i, 1); impRender(); }
+function impPendente() { return imp.rows.some(r => r.tipo === 'sugerir' && r.decisao === '') || imp.rows.some(r => !r.typed.trim()); }
+function impAtualizarBotao() {
+  const b = document.getElementById('imp-save'); if (!b) return;
+  b.disabled = impPendente() || !imp.rows.length || !imp.data;
+}
+function impToggleCopiar() { imp.copiar = !imp.copiar; document.getElementById('imp-sw').classList.toggle('on', imp.copiar); }
+function impRender() {
+  const ministros = [...new Set(cultos.map(c => c.ministra).filter(x => x && x !== '-' && x !== 'Montreal'))].slice(0, 12);
+  let h = '<div class="sh-title">Conferir</div><div class="sh-sub">Veja se está tudo certo antes de salvar.</div>';
+  h += '<label class="sh-label" for="imp-data">Data do culto</label><input id="imp-data" class="sh-input" type="date" value="' + imp.data + '" oninput="imp.data=this.value;impAtualizarBotao()">';
+  h += '<label class="sh-label">Músicas</label>';
+  imp.rows.forEach((r, i) => {
+    h += '<div class="im-row"><div class="im-num">' + (i + 1) + '</div><div class="im-main"><input class="sh-input" value="' + esc(r.typed) + '" oninput="impNome(' + i + ',this.value)">' +
+         '<div class="im-st" id="im-st-' + i + '">' + impStatus(i) + '</div></div>' +
+         '<input class="sh-input im-tom" value="' + esc(r.tom) + '" placeholder="tom" maxlength="8" oninput="impTom(' + i + ',this.value)"><button class="im-x" aria-label="Remover música" onclick="impRemover(' + i + ')">×</button></div>';
+  });
+  h += '<label class="sh-label" for="imp-min">Ministro(a)</label><input id="imp-min" class="sh-input" list="imp-min-list" value="' + esc(imp.ministro) + '" placeholder="Quem ministra neste domingo" oninput="imp.ministro=this.value">';
+  h += '<datalist id="imp-min-list">' + ministros.map(m => '<option value="' + esc(m) + '">').join('') + '</datalist>';
+  h += '<div class="sh-switch"><span>Copiar vozes e músicos do último culto</span><button class="sw on" id="imp-sw" role="switch" aria-label="Copiar vozes e músicos" onclick="impToggleCopiar()"></button></div>';
+  const d = fromYmd(imp.data || ymd(new Date()));
+  h += '<button class="sh-save" id="imp-save" onclick="impSalvar(false)">Salvar culto de ' + d.getDate() + ' ' + MESES_ABR[d.getMonth()] + '</button>';
+  abrirSheet(h);
+  document.getElementById('imp-sw').classList.toggle('on', imp.copiar);
+  impAtualizarBotao();
+}
+async function impSalvar(substituir) {
+  const btn = document.getElementById('imp-save'); btn.disabled = true; btn.textContent = 'Salvando…';
+  const novas = [];
+  const lista = imp.rows.map(r => {
+    const nome = impNomeFinal(r);
+    if (impEhNova(r) && !novas.includes(nome)) novas.push(nome);
+    return { nome, tom: r.tom };
+  });
+  try {
+    const r = await api({ action: 'salvarCulto', data: imp.data, ministro: imp.ministro.trim(), musicas: lista, novas, copiarVozes: imp.copiar, substituir: !!substituir });
+    if (r.code === 'senha') { sessaoExpirou(); return; }
+    if (r.code === 'existe') {
+      if (confirm('Já existe um culto nessa data. Substituir pelas músicas novas?')) { impSalvar(true); return; }
+      btn.disabled = false; btn.textContent = 'Salvar culto'; return;
+    }
+    if (!r.ok) throw new Error(r.msg || 'erro');
+    aplicarCultoLocal(r.vozes || '', r.musicos || '', lista, novas);
+    fecharSheet();
+    toast('Culto salvo na planilha.');
+  } catch (e) {
+    btn.disabled = false; btn.textContent = 'Salvar culto'; toast('Não salvou: ' + e.message, true);
+  }
+}
+function aplicarCultoLocal(vozes, musicos, lista, novas) {
+  const dataBR = ymdParaBR(imp.data);
+  const k = imp.data;
+  cultos = cultos.filter(c => ymd(parseDataBR(c.data)) !== k);
+  cultos.push({ data: dataBR, ministra: imp.ministro.trim(), vozes, musicos, musicas: lista.map(m => ({ nome: m.nome, tom: m.tom, usos: 0, mp3: '' })) });
+  cultos.sort((a, b) => parseDataBR(b.data) - parseDataBR(a.data));
+  novas.forEach(n => { if (!musicas.find(m => m.nome === n)) musicas.push({ nome: n, artista: '', cifra: '', usos: 1, midia: '', ordemOriginal: 9999 }); });
+  try { renderAgenda(); renderCultos(); renderMusicas(); } catch (e) {}
+}
+
+// ── calendário ──
+function abrirCalendario() {
+  const host = location.host || 'banda-rivesud.netlify.app';
+  const web = 'webcal://' + host + '/agenda.ics';
+  const https = 'https://' + host + '/agenda.ics';
+  abrirSheet('<div class="sh-title">Calendário da banda</div><div class="sh-p">Assine uma vez. Ensaio e culto aparecem sozinhos no seu calendário, já com o repertório.</div>' +
+    '<a class="ag-btn-main" style="text-decoration:none" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/r?cid=' + encodeURIComponent(web) + '">Adicionar ao Google Calendar</a>' +
+    '<a class="ag-btn-main sec" style="text-decoration:none;margin-top:8px" href="' + web + '">Adicionar ao Apple Calendar</a>' +
+    '<div class="cal-link"><span>' + host + '/agenda.ics</span><button onclick="copiarLinkCal()">Copiar</button></div>');
+  window._calHttps = https;
+}
+function copiarLinkCal() {
+  const t = window._calHttps || '';
+  const ok = () => toast('Link copiado.');
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, () => toast(t));
+  else toast(t);
+}
 
 function esc(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function toast(msg,erro=false){const t=document.getElementById('toast');t.textContent=msg;t.className='toast show'+(erro?' erro':'');setTimeout(()=>t.className='toast',3000);}
