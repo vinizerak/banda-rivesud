@@ -1841,6 +1841,7 @@ async function carregarConfigAgenda() {
       };
       renderAgenda();
       if (typeof renderEscala === 'function') renderEscala();
+      if (typeof validarPessoaLocal === 'function') validarPessoaLocal();
     }
   } catch (e) { /* segue com os padrões */ }
 }
@@ -2621,6 +2622,17 @@ function copiarLinkCal() {
   const ok = () => toast('Link copiado.');
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, () => toast(t));
   else toast(t);
+}
+
+// se a pessoa foi apagada da planilha, este aparelho "desloga": esquece o nome e volta ao passo a passo
+function validarPessoaLocal() {
+  const p = pessoaLocal();
+  if (!p || !agendaCfg.pessoas.length) return;
+  if (document.getElementById('sheet-bg').classList.contains('open')) return;
+  if (agendaCfg.pessoas.some(n => nomeKey(n) === nomeKey(p.nome))) return;
+  try { localStorage.removeItem('rs_pessoa'); localStorage.removeItem('rs_wiz'); } catch (e) {}
+  wizAutoMostrado = false;
+  setTimeout(talvezAbrirWizard, 300);
 }
 
 function esc(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
