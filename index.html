@@ -710,6 +710,45 @@ html, body { overflow-x: hidden; }
 @media (max-width: 420px) { .other-nav-pill { padding: 0 10px; } .other-nav-title { font-size: 15px; } }
 .sh-save:disabled { opacity: 1; background: #2c3a22; color: rgba(255,255,255,.4); }
 
+/* ═══ v4: Meu acesso, passo a passo, excluir culto ═══ */
+.nav-me { width: 32px; height: 32px; margin-left: 4px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; border: .5px solid rgba(255,255,255,.2); background: rgba(255,255,255,.1); color: #fff; cursor: pointer; padding: 0; }
+@media (max-width: 440px) {
+  #other-nav { padding: 12px 12px; }
+  .other-nav-title, .cf-nav-title { display: none; }
+  .other-nav-pills, .cf-nav-pills { width: 100%; justify-content: space-between; }
+  .other-nav-pill, .cf-nav-pill { padding: 0 10px; font-size: 12px; }
+}
+.wz-bar { display: flex; gap: 6px; margin-top: 4px; }
+.wz-bar i { flex: 1; height: 4px; border-radius: 2px; background: rgba(255,255,255,.14); }
+.wz-bar i.on { background: #7BBF45; }
+.wz-passo { margin: 8px 0 10px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+.wz-lista { max-height: 260px; }
+.wz-r .bx { border-radius: 50%; }
+.wz-r.on .bx::after { left: 5px; top: 5px; width: 6px; height: 6px; border: 0; border-radius: 50%; background: #0d0d0d; transform: none; }
+.wz-ul { margin: 6px 0 14px; display: flex; flex-direction: column; gap: 10px; }
+.wz-ul > div { padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,.05); font-size: 13px; line-height: 1.5; color: rgba(255,255,255,.75); }
+.wz-ul b { display: block; margin-bottom: 2px; font-size: 14px; color: #fff; font-weight: 600; }
+.wz-rod { margin-top: 6px; }
+.wz-sec { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+.wz-sec button { height: 44px; padding: 0 6px; border: 0; background: transparent; color: rgba(255,255,255,.7); font: 500 14px 'DM Sans', sans-serif; cursor: pointer; }
+.wz-res { display: flex; flex-direction: column; gap: 8px; }
+.wz-res > div { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,.05); font-size: 14px; }
+.wz-res span { width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+.wz-res span.ok { background: #7BBF45; color: #0d0d0d; }
+.wz-res span.no { background: rgba(255,255,255,.12); color: rgba(255,255,255,.6); }
+.ac-lin { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: .5px solid rgba(255,255,255,.08); }
+.ac-lin > div { flex: 1; min-width: 0; }
+.ac-lin span { display: block; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.5); }
+.ac-lin b { display: block; margin-top: 2px; font-size: 15px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; }
+.ac-botoes { display: flex; gap: 10px; margin-top: 18px; position: sticky; bottom: 4px; z-index: 3; box-shadow: 0 0 0 10px #161616; background: #161616; }
+.ac-botoes .sh-save { flex: 1; margin-top: 0; box-shadow: none; position: static; }
+.sh-del, .sh-cancel { height: 50px; padding: 0 18px; border-radius: 12px; font: 600 15px 'DM Sans', sans-serif; cursor: pointer; }
+.sh-del { flex: 1; border: .5px solid #c0453d; background: #d9534a; color: #fff; }
+.sh-del:disabled { opacity: .5; }
+.sh-cancel { flex: 1; border: .5px solid rgba(255,255,255,.28); background: rgba(255,255,255,.08); color: #fff; }
+.ac-botoes .sh-del { flex: 0 0 38%; }
+.del-box { margin: 14px 0 4px; padding: 14px; border-radius: 12px; background: rgba(217,83,74,.1); border: .5px solid rgba(217,83,74,.4); display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 1.5; }
+
 </style>
 </head>
 <body>
@@ -717,10 +756,11 @@ html, body { overflow-x: hidden; }
 <nav id="other-nav">
   <span class="other-nav-title">Rive-Sud</span>
   <div class="other-nav-pills">
+    <button class="other-nav-pill" onclick="showTab('agenda',this)">Agenda</button>
+    <button class="other-nav-pill" onclick="showTab('escala',this)">Escala</button>
     <button class="other-nav-pill" onclick="showTab('repertorio',this)">Músicas</button>
     <button class="other-nav-pill" onclick="showTab('cultos',this)">Cultos</button>
-    <button class="other-nav-pill" onclick="showTab('agenda',this)">Agenda</button>
-        <button class="other-nav-pill" onclick="showTab('escala',this)">Escala</button>
+    <button class="nav-me" onclick="abrirMeuAcesso()" aria-label="Meu acesso"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></button>
   </div>
 </nav>
 
@@ -732,11 +772,12 @@ html, body { overflow-x: hidden; }
     <div class="cf-nav-top">
       <span class="cf-nav-title">Rive-Sud</span>
       <div class="cf-nav-pills">
-        <button class="cf-nav-pill active" onclick="showTab('repertorio',this)">Músicas</button>
-        <button class="cf-nav-pill" onclick="showTab('cultos',this)">Cultos</button>
-        <button class="cf-nav-pill" onclick="showTab('agenda',this)">Agenda</button>
-        <button class="cf-nav-pill" onclick="showTab('escala',this)">Escala</button>
-      </div>
+    <button class="cf-nav-pill" onclick="showTab('agenda',this)">Agenda</button>
+    <button class="cf-nav-pill" onclick="showTab('escala',this)">Escala</button>
+    <button class="cf-nav-pill" onclick="showTab('repertorio',this)">Músicas</button>
+    <button class="cf-nav-pill" onclick="showTab('cultos',this)">Cultos</button>
+    <button class="nav-me" onclick="abrirMeuAcesso()" aria-label="Meu acesso"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></button>
+  </div>
     </div>
     <div class="cf-search-row">
       <input type="text" class="cf-search-input" id="search-musicas" placeholder="Buscar música ou artista…" oninput="renderMusicas()">
@@ -1723,6 +1764,7 @@ function showTab(id, btn) {
   document.querySelectorAll('.cf-nav-pill,.other-nav-pill').forEach(t => t.classList.remove('active'));
   document.getElementById('panel-' + id).classList.add('active');
   if (btn) btn.classList.add('active');
+  if (id === 'repertorio') document.querySelectorAll('.cf-nav-pill').forEach(p => { if (p.textContent.includes('Músicas')) p.classList.add('active'); });
 
   if (id !== 'cultos') {
     // Fechar player cheio mas manter música tocando
@@ -1742,7 +1784,7 @@ function showTab(id, btn) {
       if (id === 'agenda' && t.includes('agenda')) p.classList.add('active');
       if (id === 'escala' && t.includes('escala')) p.classList.add('active');
     });
-    if (id === 'agenda') { renderAgenda(); carregarConfigAgenda(); setTimeout(talvezMostrarCalendario, 700); }
+    if (id === 'agenda') { renderAgenda(); carregarConfigAgenda(); setTimeout(talvezAbrirWizard, 700); }
     if (id === 'escala') { renderEscala(); carregarConfigAgenda(); }
     if (id === 'cultos') renderCultos();
   }
@@ -1891,7 +1933,7 @@ function renderAgenda() {
   const songs = musicasDoCulto(c0);
 
   let h = '<div class="ag-head"><div><h1>Agenda</h1><span>' + MESES[d0.getMonth()] + ' ' + d0.getFullYear() + '</span></div>' +
-    '<button class="ag-cal-link" onclick="abrirCalendario()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Calendário</button></div>';
+    '</div>';
   h += '<div style="padding:10px 16px 0"><button class="ag-btn-main sec" style="margin:0" onclick="exigirLider(()=>abrirCulto(\'\'))">' + ICO_MAIS + 'Adicionar culto</button></div>';
 
   // próximo domingo em destaque (sempre aberto)
@@ -2092,7 +2134,7 @@ function parseMensagem(txt) {
 }
 
 // ── adicionar / editar culto ──
-let ac = { data: '', rows: [], ensaio: '', ensaioOrig: '', temCulto: false, extraAntes: null };
+let ac = { data: '', rows: [], ensaio: '', ensaioOrig: '', temCulto: false, existe: false, extraAntes: null };
 
 function novaLinhaMusica(nome, tom, mp3) {
   return Object.assign({ typed: nome || '', tom: tom || '', mp3: mp3 || '', decisao: '' }, acharMusica(nome || ''));
@@ -2105,7 +2147,7 @@ function acCarregar(k) {
   const extra = agendaCfg.extras.find(x => x.data === k) || null;
   const ensaio = ehDomingo(k) ? (normHora(ensaioDaData(k)) || '09:00') : (extra ? extra.hora : '19:30');
   ac = { data: k,
-         rows: rows.length ? rows : [novaLinhaMusica('', '', '')], ensaio, ensaioOrig: ensaio, temCulto: rows.length > 0, extraAntes: extra };
+         rows: rows.length ? rows : [novaLinhaMusica('', '', '')], ensaio, ensaioOrig: ensaio, temCulto: rows.length > 0, existe: !!c, extraAntes: extra };
 }
 // k vazio = botão geral "Adicionar culto": sugere o primeiro domingo ainda sem repertório
 function abrirCulto(k) {
@@ -2119,7 +2161,7 @@ function abrirCulto(k) {
 function acMudarData(v) {
   if (!v) { ac.data = ''; acAtualizarBotao(); return; }
   if (cultoDaData(fromYmd(v))) { acCarregar(v); acRender(); return; }
-  ac.data = v; ac.temCulto = false;
+  ac.data = v; ac.temCulto = false; ac.existe = false;
   const extra = agendaCfg.extras.find(x => x.data === v) || null;
   ac.extraAntes = extra;
   ac.ensaio = ehDomingo(v) ? (normHora(ensaioDaData(v)) || '09:00') : (extra ? extra.hora : '19:30');
@@ -2166,7 +2208,8 @@ function acRender() {
   });
   h += '<datalist id="ac-songs">' + musicas.map(m => '<option value="' + esc(m.nome) + '">').join('') + '</datalist>';
   h += '<button class="im-mini" style="margin-top:10px;height:38px" onclick="acAddLinha()">+ Adicionar música</button>';
-  h += '<button class="sh-save" id="ac-save" onclick="acSalvar(false)">Salvar culto</button>';
+  h += '<div class="ac-botoes"><button class="sh-save" id="ac-save" onclick="acSalvar(false)">Salvar culto</button>' +
+       (ac.existe ? '<button class="sh-del" onclick="acPedirExcluir()">Excluir culto</button>' : '') + '</div>';
   abrirSheet(h, true);
   acAtualizarBotao();
 }
@@ -2236,6 +2279,30 @@ async function acSalvar(substituir) {
   }
 }
 
+
+// ── excluir culto (com confirmação) ──
+function acPedirExcluir() {
+  const d = fromYmd(ac.data), c = cultoDaData(d), n = musicasDoCulto(c).length;
+  const escalados = c ? [ministroLimpo(c)].concat(splitNomes(c.vozes), splitNomes(c.musicos)).filter(Boolean).length : 0;
+  const naoDom = d.getDay() !== 0;
+  abrirSheet('<div class="sh-title">Excluir este culto?</div><div class="sh-sub">' + diaLongo(d) + '</div>' +
+    '<div class="del-box"><div>Isto apaga <b>' + (n ? n + ' música' + (n > 1 ? 's' : '') + ' do repertório' : 'o registro') + '</b> e a escala desta data' + (naoDom ? ', e também o ensaio marcado para o mesmo dia' : '') + '.</div>' +
+    (escalados ? '<div>' + escalados + ' pessoa' + (escalados > 1 ? 's' : '') + ' na escala ' + (escalados > 1 ? 'receberão' : 'receberá') + ' o aviso <b>“Culto cancelado”</b> por e-mail.</div>' : '') +
+    '<div><b>Não dá para desfazer.</b></div></div>' +
+    '<div class="ac-botoes"><button class="sh-cancel" onclick="acRender()">Cancelar</button><button class="sh-del" id="del-ok" onclick="acExcluir()">Excluir</button></div>', true);
+}
+async function acExcluir() {
+  const k = ac.data, btn = document.getElementById('del-ok'); btn.disabled = true; btn.textContent = 'Excluindo…';
+  try {
+    const r = await api({ action: 'excluirCulto', data: k });
+    if (r.code === 'senha') { sessaoExpirou(); return; }
+    if (!r.ok) throw new Error(r.msg || 'erro');
+    cultos = cultos.filter(c => ymd(parseDataBR(c.data)) !== k);
+    if (fromYmd(k).getDay() !== 0) agendaCfg.extras = agendaCfg.extras.filter(x => x.data !== k);
+    try { renderAgenda(); renderCultos(); renderMusicas(); if (typeof renderEscala === 'function') renderEscala(); } catch (e3) {}
+    fecharSheet(); toast('Culto excluído.');
+  } catch (e) { btn.disabled = false; btn.textContent = 'Excluir'; toast('Não excluiu: ' + e.message, true); }
+}
 // ── aba Escala (todos veem; só quem tem a senha edita) ──
 const ESC_N = 9; // ≈ 2 meses de domingos
 let es = { rows: [], aberto: -1, extra: 0 };
@@ -2406,72 +2473,130 @@ async function escSalvar() {
     fecharSheet(); toast('Escala salva na planilha (' + escala.length + ' domingo' + (escala.length > 1 ? 's' : '') + ').');
   } catch (e) { btn.disabled = false; btn.textContent = 'Salvar escala'; toast('Não salvou: ' + e.message, true); }
 }
-// ── calendário ──
-let calAutoMostrado = false;
-function calEstado() { try { return JSON.parse(localStorage.getItem('rs_cal') || 'null') || {}; } catch (e) { return {}; } }
-function calSalvar(o) { try { localStorage.setItem('rs_cal', JSON.stringify(o)); } catch (e) {} }
-function talvezMostrarCalendario() {
-  if (calAutoMostrado) return;
-  const s = calEstado();
-  if (s.assina) return;
-  if (s.adiado && Date.now() - s.adiado < 30 * 86400000) return;
+// ── passo a passo de primeiro acesso + "Meu acesso" ──
+// localStorage: rs_pessoa {nome,email} · rs_cal {assina} · rs_wiz {feito} | {adiado}
+function lsGet(k) { try { return JSON.parse(localStorage.getItem(k) || 'null') || {}; } catch (e) { return {}; } }
+function lsSet(k, o) { try { localStorage.setItem(k, JSON.stringify(o)); } catch (e) {} }
+function calEstado() { return lsGet('rs_cal'); }
+function calSalvar(o) { lsSet('rs_cal', o); }
+function pessoaLocal() { const p = lsGet('rs_pessoa'); return p && p.nome ? p : null; }
+function ehApple() { return /iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent || ''); }
+
+let wz = { passo: 1, nome: '', novo: false, email: '', cal: false };
+let wizAutoMostrado = false;
+
+function talvezAbrirWizard() {
+  if (wizAutoMostrado) return;
+  const w = lsGet('rs_wiz');
+  if (w.feito) return;
+  if (w.adiado && Date.now() - w.adiado < 14 * 86400000) return;
+  if (pessoaLocal() && calEstado().assina) return;       // já tinha feito tudo antes
   if (document.getElementById('sheet-bg').classList.contains('open')) return;
-  calAutoMostrado = true;
-  calSalvar({ adiado: Date.now() }); // se fechar sem escolher, só volta daqui a 30 dias
-  abrirCalendario(true);
+  wizAutoMostrado = true;
+  lsSet('rs_wiz', { adiado: Date.now() });               // se fechar sem terminar, só volta em 14 dias
+  abrirWizard(1);
 }
-function pessoaLocal() { try { return JSON.parse(localStorage.getItem('rs_pessoa') || 'null'); } catch (e) { return null; } }
-function emailBloco() {
+
+function abrirWizard(passo) {
   const p = pessoaLocal();
-  if (p && p.email) {
-    return '<div class="cal-mail ok"><b>✓ Lembrete de quinta ativo</b><span>' + esc(p.email) + '</span><button class="im-mini" onclick="calTrocarEmail()">Trocar</button></div>';
-  }
-  return '<div class="cal-mail"><b>Lembrete por e-mail (opcional)</b>' +
-    '<span>Toda quinta você recebe o ensaio, o culto e o repertório. Só para isso, sem spam.</span>' +
-    '<input id="cal-nome" class="sh-input" placeholder="Seu nome" maxlength="60" autocomplete="name">' +
-    '<input id="cal-mail" class="sh-input" type="email" inputmode="email" placeholder="Seu e-mail" autocomplete="email">' +
-    '<button class="im-mini" style="height:42px;margin-top:8px;width:100%" id="cal-mail-b" onclick="calEnviarEmail()">Receber lembrete</button></div>';
+  wz = { passo: passo || 1, nome: p ? p.nome : '', novo: false, email: p && p.email ? p.email : '', cal: !!calEstado().assina };
+  wzRender();
 }
-function calTrocarEmail() { try { localStorage.removeItem('rs_pessoa'); } catch (e) {} abrirCalendario(false); }
-// devolve true se salvou (ou se não havia nada preenchido), false se faltou algo
-async function calEnviarEmail(silencioso) {
-  const n = document.getElementById('cal-nome'), m = document.getElementById('cal-mail');
-  if (!n || !m) return true;
-  const nome = n.value.trim().replace(/^[=+\-@]+/, ''), email = m.value.trim();
-  if (!nome && !email) { if (!silencioso) toast('Preencha nome e e-mail.', true); return silencioso ? true : false; }
-  if (!nome) { toast('Digite seu nome.', true); n.focus(); return false; }
-  if (!emailValido(email)) { toast('E-mail inválido.', true); m.focus(); return false; }
-  const b = document.getElementById('cal-mail-b'); if (b) { b.disabled = true; b.textContent = 'Salvando…'; }
+
+function wzBarra() {
+  let h = '<div class="wz-bar">';
+  for (let i = 1; i <= 3; i++) h += '<i class="' + (i <= wz.passo ? 'on' : '') + '"></i>';
+  return h + '</div><div class="wz-passo">' + (wz.passo <= 3 ? 'Passo ' + wz.passo + ' de 3' : 'Tudo pronto') + '</div>';
+}
+function wzRodape(principal, pular, voltar) {
+  return '<div class="wz-rod">' + principal +
+    '<div class="wz-sec">' + (voltar ? '<button onclick="wzIr(' + (wz.passo - 1) + ')">Voltar</button>' : '<span></span>') +
+    (pular ? '<button onclick="wzIr(' + (wz.passo + 1) + ')">' + pular + '</button>' : '') + '</div></div>';
+}
+function wzIr(n) { wz.passo = n; wzRender(); }
+
+function wzRender() {
+  let h = '';
+  if (wz.passo === 1) {
+    const lista = pessoasTodas(wz.nome && !wz.novo ? [wz.nome] : []);
+    h = wzBarra() + '<div class="sh-title">Quem é você?</div>' +
+      '<div class="sh-p">Assim o app sabe quando você está na escala e para quem mandar os avisos. Escolha seu nome na lista.</div>' +
+      '<div class="pk-list wz-lista">' + lista.map(n => '<button type="button" class="pk-i wz-r' + (wz.nome === n && !wz.novo ? ' on' : '') + '" data-n="' + esc(n) + '" onclick="wzNome(this.dataset.n)"><span class="bx"></span>' + esc(n) + '</button>').join('') +
+      '<button type="button" class="pk-i wz-r' + (wz.novo ? ' on' : '') + '" onclick="wzNovo()"><span class="bx"></span>Meu nome não está na lista</button></div>' +
+      (wz.novo ? '<input id="wz-nome" class="sh-input" style="margin-top:10px" placeholder="Digite seu nome" maxlength="60" autocomplete="name" value="' + esc(wz.nome) + '" oninput="wz.nome=this.value.trim();wzBotao()">' : '') +
+      wzRodape('<button class="sh-save" id="wz-ok" onclick="wzIr(2)">Continuar</button>', '', false);
+  } else if (wz.passo === 2) {
+    const ativo = pessoaLocal() && pessoaLocal().email;
+    h = wzBarra() + '<div class="sh-title">Avisos por e-mail</div>' +
+      '<div class="wz-ul"><div><b>Quando você está na escala</b>lembrete na quinta e aviso se o ensaio, o repertório ou a escala mudarem.</div>' +
+      '<div><b>Ensaio extra</b>todos recebem, quando é marcado ou cancelado.</div>' +
+      '<div><b>Só isso.</b> Sem spam, e os e-mails são só da banda.</div></div>' +
+      (ativo ? '<div class="cal-mail ok" style="margin-top:14px"><b>✓ Avisos ativos</b><span>' + esc(pessoaLocal().email) + '</span></div>' :
+        '<label class="sh-label" for="wz-mail">Seu e-mail</label><input id="wz-mail" class="sh-input" type="email" inputmode="email" autocomplete="email" placeholder="voce@email.com" value="' + esc(wz.email) + '" oninput="wz.email=this.value.trim()">') +
+      wzRodape(ativo ? '<button class="sh-save" onclick="wzIr(3)">Continuar</button>' : '<button class="sh-save" id="wz-mail-b" onclick="wzEmail()">Ativar avisos</button>', ativo ? '' : 'Agora não', true);
+  } else if (wz.passo === 3) {
+    const web = 'webcal://' + (location.host || 'banda-rivesud.netlify.app') + '/agenda.ics';
+    const g = 'https://calendar.google.com/calendar/r?cid=' + encodeURIComponent(web);
+    const apple = ehApple();
+    h = wzBarra() + '<div class="sh-title">Calendário no celular</div>' +
+      '<div class="wz-ul"><div><b>Ensaio e culto no seu calendário</b>com alarme, do jeito que você já usa.</div>' +
+      '<div><b>Atualiza sozinho</b>quando a Gabi muda um horário ou marca um ensaio extra.</div>' +
+      '<div><b>Demora um pouco</b>no primeiro uso, os eventos podem levar algumas horas para aparecer.</div></div>' +
+      (apple ? '<a class="ag-btn-main" style="text-decoration:none" href="' + web + '">Adicionar ao Apple Calendar</a><a class="ag-btn-main sec" style="text-decoration:none;margin-top:8px" target="_blank" rel="noopener" href="' + g + '">Usar o Google Calendar</a>'
+             : '<a class="ag-btn-main" style="text-decoration:none" target="_blank" rel="noopener" href="' + g + '">Adicionar ao Google Calendar</a><a class="ag-btn-main sec" style="text-decoration:none;margin-top:8px" href="' + web + '">Usar o Apple Calendar</a>') +
+      '<div class="cal-link"><span>' + esc((location.host || 'banda-rivesud.netlify.app') + '/agenda.ics') + '</span><button onclick="copiarLinkCal()">Copiar link</button></div>' +
+      wzRodape('<button class="sh-save" onclick="wzCal()">Já adicionei</button>', 'Pular', true);
+  } else {
+    const p = pessoaLocal();
+    h = wzBarra() + '<div class="sh-title">Tudo pronto!</div><div class="sh-p">Resumo do que ficou configurado neste aparelho:</div>' +
+      '<div class="wz-res"><div><span class="' + (p ? 'ok' : 'no') + '">' + (p ? '✓' : '–') + '</span>Nome: ' + (p ? esc(p.nome) : 'não informado') + '</div>' +
+      '<div><span class="' + (p && p.email ? 'ok' : 'no') + '">' + (p && p.email ? '✓' : '–') + '</span>Avisos por e-mail: ' + (p && p.email ? esc(p.email) : 'desativados') + '</div>' +
+      '<div><span class="' + (calEstado().assina ? 'ok' : 'no') + '">' + (calEstado().assina ? '✓' : '–') + '</span>Calendário: ' + (calEstado().assina ? 'adicionado' : 'não adicionado') + '</div></div>' +
+      '<div class="sh-p" style="margin-top:12px">Para mudar qualquer coisa depois, toque no ícone de pessoa no topo do app.</div>' +
+      '<button class="sh-save" onclick="wzFim()">Concluir</button>';
+  }
+  abrirSheet(h, true);
+  wzBotao();
+}
+function wzBotao() { const b = document.getElementById('wz-ok'); if (b) b.disabled = !wz.nome; }
+function wzNome(n) { wz.nome = n; wz.novo = false; wzRender(); salvarPessoaLocal(); }
+function wzNovo() { wz.novo = true; wz.nome = ''; wzRender(); setTimeout(() => { const i = document.getElementById('wz-nome'); if (i) i.focus(); }, 50); }
+function salvarPessoaLocal(email) {
+  const p = pessoaLocal() || {};
+  lsSet('rs_pessoa', { nome: wz.nome, email: email !== undefined ? email : (p.nome === wz.nome ? p.email : '') });
+}
+async function wzEmail() {
+  const email = (document.getElementById('wz-mail').value || '').trim();
+  if (!emailValido(email)) { toast('Digite um e-mail válido.', true); return; }
+  const b = document.getElementById('wz-mail-b'); b.disabled = true; b.textContent = 'Salvando…';
   try {
+    const nome = wz.nome.replace(/^[=+\-@\s]+/, '');
     const r = await api({ action: 'registrarPessoa', nome, email }, '');
     if (!r.ok) throw new Error(r.msg || 'erro');
-    try { localStorage.setItem('rs_pessoa', JSON.stringify({ nome, email })); } catch (e) {}
+    salvarPessoaLocal(email);
     if (!agendaCfg.pessoas.some(p => p.toLowerCase() === nome.toLowerCase())) agendaCfg.pessoas.push(nome);
-    toast('Pronto! Você vai receber o lembrete de quinta.');
-    return true;
-  } catch (e) {
-    if (b) { b.disabled = false; b.textContent = 'Receber lembrete'; }
-    toast('Não salvou: ' + e.message, true); return false;
-  }
+    wz.passo = 3; wzRender();
+  } catch (e) { b.disabled = false; b.textContent = 'Ativar avisos'; toast(e.message || 'Não salvou.', true); }
 }
-async function calJaAssino() {
-  if (!(await calEnviarEmail(true))) return;
-  calSalvar({ assina: true }); fecharSheet(); toast('Pronto, não vou perguntar de novo.');
+function wzCal() { calSalvar({ assina: true }); wz.passo = 4; wzRender(); }
+function wzFim() { lsSet('rs_wiz', { feito: true }); fecharSheet(); toast('Pronto! Bom ensaio.'); }
+
+// ── Meu acesso (ícone de pessoa no topo) ──
+function abrirMeuAcesso() {
+  const p = pessoaLocal(), cal = calEstado().assina, lider = !!getSenha();
+  const linha = (rot, val, btn) => '<div class="ac-lin"><div><span>' + rot + '</span><b>' + val + '</b></div>' + (btn || '') + '</div>';
+  abrirSheet('<div class="sh-title">Meu acesso</div><div class="sh-sub">O que está configurado neste aparelho.</div><div style="height:8px"></div>' +
+    linha('Nome', p ? esc(p.nome) : 'Não informado', '<button class="im-mini" onclick="abrirWizard(1)">' + (p ? 'Mudar' : 'Informar') + '</button>') +
+    linha('Avisos por e-mail', p && p.email ? esc(p.email) : 'Desativados', p && p.email ? '' : '<button class="im-mini" onclick="abrirWizard(' + (p ? 2 : 1) + ')">Ativar</button>') +
+    (p && p.email ? '<div class="sh-p" style="margin:-4px 0 6px">Para trocar o e-mail ou parar de receber, fale com a Gabi ou o Vinicius.</div>' : '') +
+    linha('Calendário', cal ? 'Adicionado' : 'Não adicionado', '<button class="im-mini" onclick="abrirWizard(3)">' + (cal ? 'Ver de novo' : 'Adicionar') + '</button>') +
+    linha('Modo líder', lider ? 'Ativo neste aparelho' : 'Desligado', lider ? '<button class="im-mini" onclick="sairLider()">Sair</button>' : '<button class="im-mini" onclick="abrirLogin(abrirMeuAcesso)">Entrar</button>') +
+    '<button class="im-mini" style="margin-top:14px;height:40px" onclick="abrirWizard(1)">Refazer o passo a passo</button>');
 }
-function abrirCalendario(auto) {
-  const host = location.host || 'banda-rivesud.netlify.app';
-  const web = 'webcal://' + host + '/agenda.ics';
-  window._calHttps = 'https://' + host + '/agenda.ics';
-  abrirSheet('<div class="sh-title">Calendário da banda</div><div class="sh-p">Assine uma vez. Ensaio e culto aparecem sozinhos no seu calendário, já com o repertório.</div>' +
-    '<a class="ag-btn-main" style="text-decoration:none" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/r?cid=' + encodeURIComponent(web) + '">Adicionar ao Google Calendar</a>' +
-    '<a class="ag-btn-main sec" style="text-decoration:none;margin-top:8px" href="' + web + '">Adicionar ao Apple Calendar</a>' +
-    '<div class="cal-link"><span>' + host + '/agenda.ics</span><button onclick="copiarLinkCal()">Copiar</button></div>' +
-    emailBloco() +
-    '<div style="display:flex;gap:8px;margin-top:14px"><button class="im-mini" style="flex:1;height:44px" onclick="calJaAssino()">Já assino</button>' +
-    (auto ? '<button class="im-mini" style="flex:1;height:44px" onclick="fecharSheet()">Agora não</button>' : '<button class="im-mini" style="flex:1;height:44px" onclick="fecharSheet()">Fechar</button>') + '</div>', true);
-}
+function sairLider() { setSenha(''); toast('Você saiu do modo líder.'); abrirMeuAcesso(); }
+
 function copiarLinkCal() {
-  const t = window._calHttps || '';
+  const t = 'https://' + (location.host || 'banda-rivesud.netlify.app') + '/agenda.ics';
   const ok = () => toast('Link copiado.');
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, () => toast(t));
   else toast(t);
@@ -2481,6 +2606,7 @@ function esc(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace
 function toast(msg,erro=false){const t=document.getElementById('toast');t.textContent=msg;t.className='toast show'+(erro?' erro':'');setTimeout(()=>t.className='toast',3000);}
 
 carregarDados();
+showTab('agenda', document.querySelector('#other-nav .other-nav-pill'));
 </script>
 </body>
 </html>
