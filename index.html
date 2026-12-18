@@ -751,6 +751,7 @@ html, body { overflow-x: hidden; }
 
 /* iOS dá zoom em campos com fonte < 16px: evita ao abrir o teclado */
 input, select, textarea, .sh-input { font-size: 16px !important; }
+.wz-err { min-height: 18px; margin: 8px 2px 0; font-size: 13px; line-height: 1.4; color: #ff8a80; }
 
 </style>
 </head>
@@ -2516,12 +2517,23 @@ function wzRodape(principal, pular, voltar) {
     '<div class="wz-sec">' + (voltar ? '<button onclick="wzIr(' + (wz.passo - 1) + ')">Voltar</button>' : '<span></span>') +
     (pular ? '<button onclick="wzIr(' + (wz.passo + 1) + ')">' + pular + '</button>' : '') + '</div></div>';
 }
+function nomeKey(t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim(); }
 function wzContinuar() {
   wz.nome = (wz.nome || '').replace(/^[=+\-@\s]+/, '').trim();
   if (!wz.nome) return;
+  // nome digitado que já existe na lista (mesmo sem acento/maiúscula) → usa o da lista
+  const igual = agendaCfg.pessoas.find(p => nomeKey(p) === nomeKey(wz.nome));
+  if (igual) { wz.nome = igual; wz.novo = false; }
+  else if (wz.novo) {
+    // pessoa nova: já vai para a planilha (como pendente; os líderes completam o e-mail)
+    api({ action: 'registrarPessoa', nome: wz.nome, email: '' }, '').catch(() => {});
+    agendaCfg.pessoas.push(wz.nome);
+    wz.novo = false;
+  }
   salvarPessoaLocal();
   wzIr(2);
 }
+function wzErro(t) { const e = document.getElementById('wz-err'); if (e) e.textContent = t; }
 function wzIr(n) { wz.passo = n; wzRender(); }
 
 function wzRender() {
@@ -2541,7 +2553,7 @@ function wzRender() {
       '<div><b>Ensaio extra</b>todos recebem, quando é marcado ou cancelado.</div>' +
       '<div><b>Só isso.</b> Sem spam, e os e-mails são só da banda.</div></div>' +
       (ativo ? '<div class="cal-mail ok" style="margin-top:14px"><b>✓ Avisos ativos</b><span>' + esc(pessoaLocal().email) + '</span></div>' :
-        '<label class="sh-label" for="wz-mail">Seu e-mail</label><input id="wz-mail" class="sh-input" type="email" inputmode="email" autocomplete="email" placeholder="voce@email.com" value="' + esc(wz.email) + '" oninput="wz.email=this.value.trim()">') +
+        '<label class="sh-label" for="wz-mail">Seu e-mail</label><input id="wz-mail" class="sh-input" type="email" inputmode="email" autocomplete="email" placeholder="voce@email.com" value="' + esc(wz.email) + '" oninput="wz.email=this.value.trim();wzErro(\'\')"><div id="wz-err" class="wz-err"></div>') +
       wzRodape(ativo ? '<button class="sh-save" onclick="wzIr(3)">Continuar</button>' : '<button class="sh-save" id="wz-mail-b" onclick="wzEmail()">Ativar avisos</button>', ativo ? '' : 'Agora não', true);
   } else if (wz.passo === 3) {
     const web = 'webcal://' + (location.host || 'banda-rivesud.netlify.app') + '/agenda.ics';
@@ -2576,16 +2588,16 @@ function salvarPessoaLocal(email) {
 }
 async function wzEmail() {
   const email = (document.getElementById('wz-mail').value || '').trim();
-  if (!emailValido(email)) { toast('Digite um e-mail válido.', true); return; }
+  if (!emailValido(email)) { wzErro('Digite um e-mail válido.'); return; }
   const b = document.getElementById('wz-mail-b'); b.disabled = true; b.textContent = 'Salvando…';
   try {
     const nome = wz.nome.replace(/^[=+\-@\s]+/, '');
     const r = await api({ action: 'registrarPessoa', nome, email }, '');
     if (!r.ok) throw new Error(r.msg || 'erro');
     salvarPessoaLocal(email);
-    if (!agendaCfg.pessoas.some(p => p.toLowerCase() === nome.toLowerCase())) agendaCfg.pessoas.push(nome);
+    if (!agendaCfg.pessoas.some(p => nomeKey(p) === nomeKey(nome))) agendaCfg.pessoas.push(nome);
     wz.passo = 3; wzRender();
-  } catch (e) { b.disabled = false; b.textContent = 'Ativar avisos'; toast(e.message || 'Não salvou.', true); }
+  } catch (e) { b.disabled = false; b.textContent = 'Ativar avisos'; wzErro(e.message || 'Não salvou. Confira a internet e tente de novo.'); }
 }
 function wzCal() { calSalvar({ assina: true }); wz.passo = 4; wzRender(); }
 function wzFim() { lsSet('rs_wiz', { feito: true }); fecharSheet(); toast('Pronto! Bom ensaio.'); }
