@@ -2508,6 +2508,7 @@ function abrirWizard(passo) {
   wzRender();
 }
 
+function nomeKey(t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim(); }
 function wzBarra() {
   let h = '<div class="wz-bar">';
   for (let i = 1; i <= 3; i++) h += '<i class="' + (i <= wz.passo ? 'on' : '') + '"></i>';
@@ -2518,24 +2519,21 @@ function wzRodape(principal, pular, voltar) {
     '<div class="wz-sec">' + (voltar ? '<button onclick="wzIr(' + (wz.passo - 1) + ')">Voltar</button>' : '<span></span>') +
     (pular ? '<button onclick="wzIr(' + (wz.passo + 1) + ')">' + pular + '</button>' : '') + '</div></div>';
 }
-function nomeKey(t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim(); }
+function wzErro(t) { const e = document.getElementById('wz-err'); if (e) e.textContent = t; }
+function wzIr(n) { wz.passo = n; wzRender(); }
+
+// Nada é enviado durante os passos: tudo fica em `wz` e só o botão "Concluir" grava (wzFim).
 function wzContinuar() {
   wz.nome = (wz.nome || '').replace(/^[=+\-@\s]+/, '').trim();
   if (!wz.nome) return;
   // nome digitado que já existe na lista (mesmo sem acento/maiúscula) → usa o da lista
   const igual = agendaCfg.pessoas.find(p => nomeKey(p) === nomeKey(wz.nome));
   if (igual) { wz.nome = igual; wz.novo = false; }
-  else if (wz.novo) {
-    // pessoa nova: já vai para a planilha (como pendente; os líderes completam o e-mail)
-    api({ action: 'registrarPessoa', nome: wz.nome, email: '' }, '').catch(() => {});
-    agendaCfg.pessoas.push(wz.nome);
-    wz.novo = false;
-  }
-  salvarPessoaLocal();
+  // trocou de pessoa: o e-mail guardado era de outra
+  const p = pessoaLocal();
+  if (p && nomeKey(p.nome) !== nomeKey(wz.nome) && wz.email === (p.email || '')) wz.email = '';
   wzIr(2);
 }
-function wzErro(t) { const e = document.getElementById('wz-err'); if (e) e.textContent = t; }
-function wzIr(n) { wz.passo = n; wzRender(); }
 
 function wzRender() {
   let h = '';
@@ -2548,14 +2546,12 @@ function wzRender() {
       (wz.novo ? '<input id="wz-nome" class="sh-input" style="margin-top:10px" placeholder="Digite seu nome" maxlength="60" autocomplete="name" value="' + esc(wz.nome) + '" oninput="wz.nome=this.value.trim();wzBotao()">' : '') +
       wzRodape('<button class="sh-save" id="wz-ok" onclick="wzContinuar()">Continuar</button>', '', false);
   } else if (wz.passo === 2) {
-    const ativo = pessoaLocal() && pessoaLocal().email;
     h = wzBarra() + '<div class="sh-title">Avisos por e-mail</div>' +
       '<div class="wz-ul"><div><b>Quando você está na escala</b>lembrete na quinta e aviso se o ensaio, o repertório ou a escala mudarem.</div>' +
       '<div><b>Ensaio extra</b>todos recebem, quando é marcado ou cancelado.</div>' +
       '<div><b>Só isso.</b> Sem spam, e os e-mails são só da banda.</div></div>' +
-      (ativo ? '<div class="cal-mail ok" style="margin-top:14px"><b>✓ Avisos ativos</b><span>' + esc(pessoaLocal().email) + '</span></div>' :
-        '<label class="sh-label" for="wz-mail">Seu e-mail</label><input id="wz-mail" class="sh-input" type="email" inputmode="email" autocomplete="email" placeholder="voce@email.com" value="' + esc(wz.email) + '" oninput="wz.email=this.value.trim();wzErro(\'\')"><div id="wz-err" class="wz-err"></div>') +
-      wzRodape(ativo ? '<button class="sh-save" onclick="wzIr(3)">Continuar</button>' : '<button class="sh-save" id="wz-mail-b" onclick="wzEmail()">Ativar avisos</button>', ativo ? '' : 'Agora não', true);
+      '<label class="sh-label" for="wz-mail">Seu e-mail</label><input id="wz-mail" class="sh-input" type="email" inputmode="email" autocomplete="email" placeholder="voce@email.com" value="' + esc(wz.email) + '" oninput="wz.email=this.value.trim();wzErro(\'\')"><div id="wz-err" class="wz-err"></div>' +
+      wzRodape('<button class="sh-save" onclick="wzEmail()">Continuar</button>', 'Agora não', true);
   } else if (wz.passo === 3) {
     const web = 'webcal://' + (location.host || 'banda-rivesud.netlify.app') + '/agenda.ics';
     const g = 'https://calendar.google.com/calendar/r?cid=' + encodeURIComponent(web);
@@ -2569,39 +2565,61 @@ function wzRender() {
       '<div class="cal-link"><span>' + esc((location.host || 'banda-rivesud.netlify.app') + '/agenda.ics') + '</span><button onclick="copiarLinkCal()">Copiar link</button></div>' +
       wzRodape('<button class="sh-save" onclick="wzCal()">Já adicionei</button>', 'Pular', true);
   } else {
-    const p = pessoaLocal();
-    h = wzBarra() + '<div class="sh-title">Tudo pronto!</div><div class="sh-p">Resumo do que ficou configurado neste aparelho:</div>' +
-      '<div class="wz-res"><div><span class="' + (p ? 'ok' : 'no') + '">' + (p ? '✓' : '–') + '</span>Nome: ' + (p ? esc(p.nome) : 'não informado') + '</div>' +
-      '<div><span class="' + (p && p.email ? 'ok' : 'no') + '">' + (p && p.email ? '✓' : '–') + '</span>Avisos por e-mail: ' + (p && p.email ? esc(p.email) : 'desativados') + '</div>' +
-      '<div><span class="' + (calEstado().assina ? 'ok' : 'no') + '">' + (calEstado().assina ? '✓' : '–') + '</span>Calendário: ' + (calEstado().assina ? 'adicionado' : 'não adicionado') + '</div></div>' +
-      '<div class="sh-p" style="margin-top:12px">Para mudar qualquer coisa depois, toque no ícone de pessoa no topo do app.</div>' +
-      '<button class="sh-save" onclick="wzFim()">Concluir</button>';
+    h = wzBarra() + '<div class="sh-title">Tudo pronto!</div><div class="sh-p">Confira e toque em Concluir. Só agora os dados são salvos.</div>' +
+      '<div class="wz-res"><div><span class="ok">✓</span>Nome: ' + esc(wz.nome) + '</div>' +
+      '<div><span class="' + (wz.email ? 'ok' : 'no') + '">' + (wz.email ? '✓' : '–') + '</span>Avisos por e-mail: ' + (wz.email ? esc(wz.email) : 'desativados') + '</div>' +
+      '<div><span class="' + (wz.cal ? 'ok' : 'no') + '">' + (wz.cal ? '✓' : '–') + '</span>Calendário: ' + (wz.cal ? 'adicionado' : 'não adicionado') + '</div></div>' +
+      '<div id="wz-err" class="wz-err" style="margin-top:12px"></div>' +
+      '<button class="sh-save" id="wz-fim" onclick="wzFim()">Concluir</button>' +
+      '<div class="wz-sec"><button onclick="wzIr(3)">Voltar</button><span></span></div>';
   }
   abrirSheet(h, true);
   wzBotao();
 }
 function wzBotao() { const b = document.getElementById('wz-ok'); if (b) b.disabled = !wz.nome; }
-function wzNome(n) { wz.nome = n; wz.novo = false; wzRender(); salvarPessoaLocal(); }
+function wzNome(n) { wz.nome = n; wz.novo = false; wzRender(); }
 function wzNovo() { wz.novo = true; wz.nome = ''; wzRender(); setTimeout(() => { const i = document.getElementById('wz-nome'); if (i) i.focus(); }, 50); }
-function salvarPessoaLocal(email) {
-  const p = pessoaLocal() || {};
-  lsSet('rs_pessoa', { nome: wz.nome, email: email !== undefined ? email : (p.nome === wz.nome ? p.email : '') });
-}
-async function wzEmail() {
+function wzEmail() {
   const email = (document.getElementById('wz-mail').value || '').trim();
+  if (!email) { wzErro('Digite seu e-mail ou toque em "Agora não".'); return; }
   if (!emailValido(email)) { wzErro('Digite um e-mail válido.'); return; }
-  const b = document.getElementById('wz-mail-b'); b.disabled = true; b.textContent = 'Salvando…';
-  try {
-    const nome = wz.nome.replace(/^[=+\-@\s]+/, '');
-    const r = await api({ action: 'registrarPessoa', nome, email }, '');
-    if (!r.ok) throw new Error(r.msg || 'erro');
-    salvarPessoaLocal(email);
-    if (!agendaCfg.pessoas.some(p => nomeKey(p) === nomeKey(nome))) agendaCfg.pessoas.push(nome);
-    wz.passo = 3; wzRender();
-  } catch (e) { b.disabled = false; b.textContent = 'Ativar avisos'; wzErro(e.message || 'Não salvou. Confira a internet e tente de novo.'); }
+  wz.email = email; wzIr(3);
 }
-function wzCal() { calSalvar({ assina: true }); wz.passo = 4; wzRender(); }
-function wzFim() { lsSet('rs_wiz', { feito: true }); fecharSheet(); toast('Pronto! Bom ensaio.'); }
+function wzCal() { wz.cal = true; wzIr(4); }
+
+// ÚNICO envio do passo a passo: confere tudo e grava de uma vez
+async function wzFim() {
+  const b = document.getElementById('wz-fim'); b.disabled = true; b.textContent = 'Salvando…'; wzErro('');
+  const prev = pessoaLocal();
+  const nome = wz.nome, email = wz.email;
+  try {
+    if (!nome) throw new Error('Falta escolher seu nome. Toque em Voltar.');
+    if (email && !emailValido(email)) throw new Error('E-mail inválido. Toque em Voltar.');
+    const mesma = !!prev && nomeKey(prev.nome) === nomeKey(nome);
+    const emailAntes = mesma ? String(prev.email || '').toLowerCase() : '';
+    const trocouEmail = !!email && emailAntes && email.toLowerCase() !== emailAntes;
+    const jaNaLista = agendaCfg.pessoas.some(p => nomeKey(p) === nomeKey(nome));
+    let r = null;
+    if (trocouEmail) {
+      // trocar um e-mail já cadastrado: só os líderes (com a senha); a pessoa comum fala com eles
+      if (!getSenha()) throw new Error('Para trocar o e-mail já cadastrado, fale com a Gabi ou o Vinicius.');
+      r = await api({ action: 'definirEmail', nome, email });
+      if (r.code === 'senha') { setSenha(''); throw new Error('Sua senha de líder expirou. Entre de novo e tente outra vez.'); }
+    } else if ((email && email.toLowerCase() !== emailAntes) || (!email && !jaNaLista)) {
+      r = await api({ action: 'registrarPessoa', nome, email }, '');
+    }
+    if (r && !r.ok) throw new Error(r.msg || 'Não foi possível salvar.');
+    lsSet('rs_pessoa', { nome, email: email || (mesma ? (prev.email || '') : '') });
+    if (wz.cal) calSalvar({ assina: true });
+    lsSet('rs_wiz', { feito: true });
+    if (!jaNaLista) agendaCfg.pessoas.push(nome);
+    try { renderEscala(); } catch (e2) {}
+    fecharSheet(); toast(r ? 'Salvo! Bom ensaio.' : 'Pronto! Bom ensaio.');
+  } catch (e) {
+    b.disabled = false; b.textContent = 'Concluir';
+    wzErro(e.message || 'Não salvou. Confira a internet e tente de novo.');
+  }
+}
 
 // ── Meu acesso (ícone de pessoa no topo) ──
 function abrirMeuAcesso() {
