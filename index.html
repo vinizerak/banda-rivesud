@@ -2608,11 +2608,11 @@ function abrirMeuAcesso() {
   const p = pessoaLocal(), cal = calEstado().assina, lider = !!getSenha();
   const linha = (rot, val, btn) => '<div class="ac-lin"><div><span>' + rot + '</span><b>' + val + '</b></div>' + (btn || '') + '</div>';
   abrirSheet('<div class="sh-title">Meu acesso</div><div class="sh-sub">O que está configurado neste aparelho.</div><div style="height:8px"></div>' +
-    linha('Nome', p ? esc(p.nome) : 'Não informado', '<button class="im-mini" onclick="abrirWizard(1)">' + (p ? 'Mudar' : 'Informar') + '</button>') +
-    linha('Avisos por e-mail', p && p.email ? esc(p.email) : 'Desativados', p && p.email ? '' : '<button class="im-mini" onclick="abrirWizard(' + (p ? 2 : 1) + ')">Ativar</button>') +
+    linha('Nome', p ? esc(p.nome) : 'Não informado') +
+    linha('Avisos por e-mail', p && p.email ? esc(p.email) : 'Desativados') +
     (p && p.email ? '<div class="sh-p" style="margin:-4px 0 6px">Para trocar o e-mail ou parar de receber, fale com a Gabi ou o Vinicius.</div>' : '') +
-    linha('Calendário', cal ? 'Adicionado' : 'Não adicionado', '<button class="im-mini" onclick="abrirWizard(3)">' + (cal ? 'Ver de novo' : 'Adicionar') + '</button>') +
-    linha('Modo líder', lider ? 'Ativo neste aparelho' : 'Desligado', lider ? '<button class="im-mini" onclick="sairLider()">Sair</button>' : '<button class="im-mini" onclick="abrirLogin(abrirMeuAcesso)">Entrar</button>') +
+    linha('Calendário', cal ? 'Adicionado' : 'Não adicionado') +
+    linha('Modo líder', lider ? 'Ativo neste aparelho' : 'Desligado', lider ? '<button class="im-mini" onclick="sairLider()">Sair</button>' : '') +
     '<button class="im-mini" style="margin-top:14px;height:40px" onclick="abrirWizard(1)">Refazer o passo a passo</button>');
 }
 function sairLider() { setSenha(''); toast('Você saiu do modo líder.'); abrirMeuAcesso(); }
