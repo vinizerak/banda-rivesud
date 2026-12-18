@@ -753,6 +753,27 @@ html, body { overflow-x: hidden; }
 input, select, textarea, .sh-input { font-size: 16px !important; }
 .wz-err { min-height: 18px; margin: 8px 2px 0; font-size: 13px; line-height: 1.4; color: #ff8a80; }
 
+/* ═══ v5: Agenda em linha do tempo ═══ */
+.tl { margin: 22px 16px 0 30px; padding-left: 20px; border-left: 1.5px solid rgba(255,255,255,.14); }
+.tl-it { position: relative; padding: 0 0 22px; }
+.tl-hoje { padding-bottom: 20px; }
+.tl-dot { position: absolute; left: -27px; top: 4px; width: 12px; height: 12px; border-radius: 50%; box-sizing: border-box; border: 2px solid #7BBF45; background: #7BBF45; }
+.tl-dot.hoje { background: #0d0d0d; }
+.tl-dot.extra { border-color: #9ad0f5; background: #0d0d0d; }
+.tl-dot.fut { border-color: rgba(255,255,255,.5); background: #0d0d0d; }
+.tl-hd { display: flex; align-items: center; gap: 8px; min-height: 24px; }
+.tl-hd.tap { cursor: pointer; min-height: 32px; }
+.tl-dia { font-size: 12px; letter-spacing: .06em; color: rgba(255,255,255,.62); text-transform: uppercase; white-space: nowrap; }
+.tl-tit { font-size: 15px; min-width: 0; }
+.tl-badge { font-size: 12px; font-weight: 600; color: #0d0d0d; background: #7BBF45; border-radius: 8px; padding: 1px 8px; }
+.tl-obs { margin-top: 4px; font-size: 14px; color: rgba(255,255,255,.62); }
+.tl-card { margin-top: 8px; padding: 14px; border-radius: 14px; background: rgba(255,255,255,.06); border: .5px solid rgba(255,255,255,.12); }
+.tl-card .ag-det { padding: 0; }
+.tl-warns { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+.tl-warn { font-size: 12px; padding: 3px 9px; border-radius: 10px; border: .5px solid rgba(232,184,74,.55); color: #e8b84a; }
+.tl-hd .ag-chev { margin-left: auto; }
+.tl-hd.tap .ag-chev { transform: none; }
+
 </style>
 </head>
 <body>
@@ -1912,70 +1933,64 @@ function botaoEditarCulto(k, c) {
 function diaBloco(d) { return '<div class="ag-day"><b>' + d.getDate() + '</b><i style="color:' + COR_MES[d.getMonth()] + '">' + MESES_ABR[d.getMonth()] + '</i></div>'; }
 function agToggle(k) { agAberto = (agAberto === k) ? '' : k; renderAgenda(); }
 
-// item da lista: toca para abrir os detalhes e o botão Editar culto
-function itemLista(k, titulo, ehDom) {
-  const d = fromYmd(k), c = cultoDaData(d), songs = musicasDoCulto(c), aberto = agAberto === k;
-  let h = '<div class="ag-item' + (aberto ? ' open' : '') + '"><div class="ag-next" onclick="agToggle(\'' + k + '\')">' + diaBloco(d) +
-    '<div style="flex:1;min-width:0"><div class="t">' + titulo + '</div><div class="s">' + (songs.length ? songs.length + ' músicas' : 'repertório a definir') + '</div></div>' + ICO_SETA + '</div>';
-  if (aberto) {
-    h += '<div class="ag-det">';
-    if (ehDom) {
-      h += '<div class="ag-line">' + ICO_REL + '<span class="lbl">Ensaio</span><span class="hr">' + fmtHora(ensaioDaData(k)) + '</span><span class="sp"></span>' +
-           '<button class="ag-btn-alt" onclick="exigirLider(()=>abrirHorario(\'' + k + '\'))">' + ICO_LAPIS + 'Alterar</button></div>';
-      h += '<div class="ag-line">' + ICO_REL + '<span class="lbl">Culto</span><span class="hr">' + fmtHora(agendaCfg.culto) + '</span></div>';
-    }
-    h += '<div class="ag-eyebrow" style="margin-top:8px">Repertório</div>' + repertorioHtml(songs) + escalaHtml(c) + botaoEditarCulto(k, c) + '</div>';
+// ── linha do tempo: tudo em ordem de data; só o próximo domingo vem aberto (os outros abrem ao tocar) ──
+const DIAS_ABR = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+function rotuloDia(d) { return (DIAS_ABR[d.getDay()] + ' ' + d.getDate() + ' ' + MESES_ABR[d.getMonth()]).toUpperCase(); }
+function pendenciasHtml(c) {
+  const falta = [];
+  if (!musicasDoCulto(c).length) falta.push('Falta repertório');
+  if (!(c && (ministroLimpo(c) || c.vozes || c.musicos))) falta.push('Falta escala');
+  return falta.length ? '<div class="tl-warns">' + falta.map(t => '<span class="tl-warn">' + t + '</span>').join('') + '</div>' : '';
+}
+function detalheDia(k, c, ehDom) {
+  let h = '';
+  if (ehDom) {
+    h += '<div class="ag-line">' + ICO_REL + '<span class="lbl">Ensaio</span><span class="hr">' + fmtHora(ensaioDaData(k)) + '</span><span class="sp"></span>' +
+         '<button class="ag-btn-alt" onclick="exigirLider(()=>abrirHorario(\'' + k + '\'))">' + ICO_LAPIS + 'Alterar</button></div>';
   }
+  h += '<div class="ag-line">' + ICO_REL + '<span class="lbl">Culto</span><span class="hr">' + fmtHora(agendaCfg.culto) + '</span></div>';
+  h += '<div class="ag-eyebrow" style="margin-top:8px">Repertório</div>' + repertorioHtml(musicasDoCulto(c)) + escalaHtml(c) + botaoEditarCulto(k, c);
+  return h;
+}
+function tlItem(it, proxK) {
+  const d = fromYmd(it.k);
+  if (it.tipo === 'extra') {
+    return '<div class="tl-it"><span class="tl-dot extra"></span><div class="tl-hd"><span class="tl-dia">' + rotuloDia(d) + '</span><span class="tl-tit">Ensaio extra · ' + fmtHora(it.hora) + '</span>' +
+      '<button class="im-x" style="margin-left:auto" aria-label="Remover ensaio extra" onclick="exigirLider(()=>removerExtra(\'' + it.k + '\',\'' + it.hora + '\'))">×</button></div>' +
+      (it.obs ? '<div class="tl-obs">' + esc(it.obs) + '</div>' : '') + '</div>';
+  }
+  const c = cultoDaData(d), ehDom = it.tipo === 'dom', prox = it.k === proxK, aberto = prox || agAberto === it.k;
+  const titulo = ehDom ? 'Ensaio ' + fmtHora(ensaioDaData(it.k)) + ' · Culto ' + fmtHora(agendaCfg.culto) : 'Culto ' + fmtHora(agendaCfg.culto);
+  let h = '<div class="tl-it"><span class="tl-dot' + (prox ? '' : ' fut') + '"></span>';
+  h += '<div class="tl-hd' + (prox ? '' : ' tap') + '"' + (prox ? '' : ' onclick="agToggle(\'' + it.k + '\')"') + '><span class="tl-dia">' + rotuloDia(d) + '</span>' +
+       (prox ? '<span class="tl-badge">próximo</span>' : (aberto ? '' : '<span class="tl-tit">' + titulo + '</span>' + ICO_SETA)) +
+       (!prox && aberto ? ICO_SETA : '') + '</div>';
+  if (aberto) h += '<div class="tl-card' + (prox ? '' : ' sm') + '">' + detalheDia(it.k, c, ehDom) + '</div>';
+  else h += pendenciasHtml(c);
   return h + '</div>';
 }
 
 function renderAgenda() {
   const el = document.getElementById('agenda-body');
   if (!el) return;
-  const doms = proximosDomingos(4);
-  const d0 = doms[0], k0 = ymd(d0);
-  const c0 = cultoDaData(d0);
-  const songs = musicasDoCulto(c0);
+  const doms = proximosDomingos(4), d0 = doms[0], proxK = ymd(d0), hojeK = ymd(new Date());
 
-  let h = '<div class="ag-head"><div><h1>Agenda</h1><span>' + MESES[d0.getMonth()] + ' ' + d0.getFullYear() + '</span></div>' +
-    '</div>';
+  let h = '<div class="ag-head"><div><h1>Agenda</h1><span>' + MESES[d0.getMonth()] + ' ' + d0.getFullYear() + '</span></div></div>';
   h += '<div style="padding:10px 16px 0"><button class="ag-btn-main sec" style="margin:0" onclick="exigirLider(()=>abrirCulto(\'\'))">' + ICO_MAIS + 'Adicionar culto</button></div>';
 
-  // próximo domingo em destaque (sempre aberto)
-  h += '<section class="ag-card">';
-  h += '<div class="ag-top">' + diaBloco(d0) + '<div><div class="ag-eyebrow">Próximo domingo</div><div class="ag-date">' + diaLongo(d0) + '</div></div></div>';
-  h += '<div class="ag-sep"></div>';
-  h += '<div class="ag-line">' + ICO_REL + '<span class="lbl">Ensaio</span><span class="hr">' + fmtHora(ensaioDaData(k0)) + '</span><span class="sp"></span>';
-  h += '<button class="ag-btn-alt" onclick="exigirLider(()=>abrirHorario(\'' + k0 + '\'))">' + ICO_LAPIS + 'Alterar</button></div>';
-  h += '<div class="ag-line">' + ICO_REL + '<span class="lbl">Culto</span><span class="hr">' + fmtHora(agendaCfg.culto) + '</span></div>';
-  h += '<div class="ag-sep" style="margin:8px 0 14px"></div>';
-  h += '<div class="ag-eyebrow">Repertório</div>' + repertorioHtml(songs) + escalaHtml(c0) + botaoEditarCulto(k0, c0);
-  h += '</section>';
+  // todos os dias juntos, em ordem de data
+  const itens = [], vistos = new Set();
+  doms.forEach(d => { const k = ymd(d); vistos.add(k); itens.push({ k, hora: ensaioDaData(k), tipo: 'dom' }); });
+  cultos.map(c => ymd(parseDataBR(c.data))).filter((k, i, a) => k >= hojeK && !vistos.has(k) && a.indexOf(k) === i).sort().slice(0, 8)
+    .forEach(k => itens.push({ k, hora: agendaCfg.culto, tipo: fromYmd(k).getDay() === 0 ? 'dom' : 'culto' }));
+  agendaCfg.extras.filter(x => x.data >= hojeK).forEach(x => itens.push({ k: x.data, hora: x.hora, obs: x.obs, tipo: 'extra' }));
+  itens.sort((a, b) => (a.k + ' ' + String(a.hora)) < (b.k + ' ' + String(b.hora)) ? -1 : 1);
 
-  h += '<div class="ag-eyebrow ag-next-title">Próximos domingos</div>';
-  doms.slice(1).forEach(d => {
-    const k = ymd(d);
-    h += itemLista(k, 'Ensaio ' + fmtHora(ensaioDaData(k)) + ' · Culto ' + fmtHora(agendaCfg.culto), true);
-  });
-
-  const hojeK = ymd(new Date());
-  const vistos = new Set(doms.map(ymd));
-  const outros = cultos.map(c => ymd(parseDataBR(c.data))).filter((k, i, a) => k >= hojeK && !vistos.has(k) && a.indexOf(k) === i).sort().slice(0, 8);
-  if (outros.length) {
-    h += '<div class="ag-eyebrow ag-next-title">Outros cultos cadastrados</div>';
-    outros.forEach(k => { h += itemLista(k, diaLongo(fromYmd(k)).split(',')[0] + ' · Culto', fromYmd(k).getDay() === 0); });
-  }
-
-  const extras = agendaCfg.extras.filter(x => x.data >= hojeK).sort((a, b) => (a.data + a.hora) < (b.data + b.hora) ? -1 : 1);
-  h += '<div class="ag-eyebrow ag-next-title">Ensaios extras</div>';
-  if (!extras.length) h += '<p class="ag-empty" style="margin:0 16px 10px">Nenhum ensaio extra marcado.</p>';
-  extras.forEach(x => {
-    const d = fromYmd(x.data);
-    h += '<div class="ag-next" style="cursor:default">' + diaBloco(d) +
-         '<div style="flex:1;min-width:0"><div class="t">' + diaLongo(d).split(',')[0] + ' · ' + fmtHora(x.hora) + '</div>' + (x.obs ? '<div class="s">' + esc(x.obs) + '</div>' : '') + '</div>' +
-         '<button class="im-x" aria-label="Remover ensaio extra" onclick="exigirLider(()=>removerExtra(\'' + x.data + '\',\'' + x.hora + '\'))">×</button></div>';
-  });
-  h += '<div style="padding:12px 16px 0"><button class="ag-btn-main sec" style="margin:0" onclick="exigirLider(abrirExtra)">+ Adicionar ensaio extra</button></div>';
+  const hoje = new Date();
+  h += '<div class="tl"><div class="tl-it tl-hoje"><span class="tl-dot hoje"></span><span class="tl-dia" style="color:#9DDF5F">Hoje · ' + rotuloDia(hoje).toLowerCase().replace(/^./, c => c.toUpperCase()) + '</span></div>';
+  itens.forEach(it => { h += tlItem(it, proxK); });
+  h += '</div>';
+  h += '<div style="padding:4px 16px 0"><button class="ag-btn-main sec" style="margin:0" onclick="exigirLider(abrirExtra)">+ Adicionar ensaio extra</button></div>';
   el.innerHTML = h;
 }
 // ── ensaios extras (durante a semana) ──
