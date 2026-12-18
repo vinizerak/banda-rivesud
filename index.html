@@ -650,6 +650,66 @@ body::after {
 .ac-mp3 summary { cursor: pointer; padding: 4px 0; }
 .ac-mp3 .sh-input { margin-top: 4px; padding: 8px 12px; font-size: 13px; }
 
+/* ═══ v3: sheet com X, agenda em acordeão, aba Escala ═══ */
+html, body { overflow-x: hidden; }
+.sheet { display: flex; flex-direction: column; padding: 0; overflow: hidden; max-height: 92vh; max-height: 92dvh; box-sizing: border-box; }
+.sheet-top { position: relative; flex: 0 0 auto; height: 44px; }
+.sheet-top .sheet-handle { position: absolute; left: 50%; top: 10px; margin: 0; transform: translateX(-50%); }
+.sheet-x { position: absolute; right: 6px; top: 2px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(255,255,255,.08); color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
+#sheet-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 0 18px calc(24px + env(safe-area-inset-bottom)); }
+.sh-input, .sh-text { box-sizing: border-box; min-width: 0; max-width: 100%; -webkit-appearance: none; appearance: none; min-height: 46px; }
+.sh-save { position: sticky; bottom: 4px; z-index: 3; box-shadow: 0 0 0 10px #161616; }
+.sheet-bg { align-items: flex-end; }
+@media (min-width: 700px) { .sheet-bg { align-items: center; } .sheet { border-radius: 22px; border-bottom: .5px solid rgba(255,255,255,.12); } }
+
+.ag-item { border-top: .5px solid rgba(255,255,255,.07); }
+.ag-item:last-of-type { border-bottom: .5px solid rgba(255,255,255,.07); }
+.ag-item .ag-next { border-top: 0; }
+.ag-item.open { background: rgba(255,255,255,.04); }
+.ag-chev { margin-left: auto; color: rgba(255,255,255,.5); transition: transform .15s; flex-shrink: 0; }
+.ag-item.open .ag-chev, .es-row.open .ag-chev { transform: rotate(180deg); }
+.ag-det { padding: 0 16px 16px; }
+.ag-det .ag-btn-main { margin-top: 12px; }
+
+#panel-escala { position: fixed; inset: 0; z-index: 1; background: #0d0d0d; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-top: 56px; padding-bottom: 40px; }
+#panel-escala.active { display: block; }
+.es-card { display: flex; gap: 14px; margin: 0 16px 8px; padding: 14px; border-radius: 14px; background: rgba(255,255,255,.04); border: .5px solid rgba(255,255,255,.1); }
+.es-card.prox { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.22); }
+.es-info { flex: 1; min-width: 0; font-size: 14px; }
+.es-l { margin-top: 4px; line-height: 1.4; }
+.es-l span { display: inline-block; min-width: 82px; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: rgba(255,255,255,.5); }
+.es-vazio { margin-top: 6px; font-size: 13px; color: rgba(255,255,255,.5); }
+.es-row { border-top: .5px solid rgba(255,255,255,.1); }
+.es-hd { display: flex; align-items: center; gap: 14px; padding: 12px 0; min-height: 56px; cursor: pointer; }
+.es-hd .t { font-size: 14px; font-weight: 500; }
+.es-hd .s { font-size: 12px; color: rgba(255,255,255,.6); }
+.es-hd .ag-day b { font-size: 20px; }
+.es-hd .ag-day i { font-size: 11px; margin-top: 2px; }
+.es-dot { width: 8px; height: 8px; border-radius: 50%; background: #F5C451; margin-left: 6px; }
+.es-det { padding-bottom: 14px; }
+.pk-n { color: #9DDF5F; font-weight: 500; letter-spacing: 0; text-transform: none; }
+.pk-q { margin-bottom: 6px; }
+.pk-list { max-height: 190px; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; border-radius: 12px; border: .5px solid rgba(255,255,255,.18); background: rgba(255,255,255,.03); }
+.pk-i { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0 14px; border: 0; border-bottom: .5px solid rgba(255,255,255,.06); background: transparent; color: #fff; font: 400 14px 'DM Sans', sans-serif; text-align: left; cursor: pointer; }
+.pk-i:last-child { border-bottom: 0; }
+.pk-i .bx { width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid rgba(255,255,255,.35); flex-shrink: 0; position: relative; }
+.pk-i.on { background: rgba(93,187,58,.1); }
+.pk-i.on .bx { background: #7BBF45; border-color: #7BBF45; }
+.pk-i.on .bx::after { content: ''; position: absolute; left: 5px; top: 1px; width: 5px; height: 10px; border: solid #0d0d0d; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.pk-vazio { padding: 14px; font-size: 13px; color: rgba(255,255,255,.55); }
+.pk-new { margin-top: 12px; }
+.pk-new summary { cursor: pointer; padding: 6px 0; font-size: 13px; color: rgba(255,255,255,.7); }
+.pk-new .sh-input { margin-top: 6px; }
+.pk-new-b { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.cal-mail { margin-top: 14px; padding: 14px; border-radius: 12px; background: rgba(255,255,255,.04); border: .5px solid rgba(255,255,255,.14); display: flex; flex-direction: column; gap: 6px; }
+.cal-mail b { font-size: 13px; font-weight: 600; }
+.cal-mail span { font-size: 12px; color: rgba(255,255,255,.65); line-height: 1.45; }
+.cal-mail.ok { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 8px; border-color: rgba(93,187,58,.4); }
+.cal-mail.ok b { color: #9DDF5F; }
+.cal-mail.ok span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 420px) { .other-nav-pill { padding: 0 10px; } .other-nav-title { font-size: 15px; } }
+.sh-save:disabled { opacity: 1; background: #2c3a22; color: rgba(255,255,255,.4); }
+
 </style>
 </head>
 <body>
@@ -660,6 +720,7 @@ body::after {
     <button class="other-nav-pill" onclick="showTab('repertorio',this)">Músicas</button>
     <button class="other-nav-pill" onclick="showTab('cultos',this)">Cultos</button>
     <button class="other-nav-pill" onclick="showTab('agenda',this)">Agenda</button>
+        <button class="other-nav-pill" onclick="showTab('escala',this)">Escala</button>
   </div>
 </nav>
 
@@ -674,6 +735,7 @@ body::after {
         <button class="cf-nav-pill active" onclick="showTab('repertorio',this)">Músicas</button>
         <button class="cf-nav-pill" onclick="showTab('cultos',this)">Cultos</button>
         <button class="cf-nav-pill" onclick="showTab('agenda',this)">Agenda</button>
+        <button class="cf-nav-pill" onclick="showTab('escala',this)">Escala</button>
       </div>
     </div>
     <div class="cf-search-row">
@@ -779,13 +841,19 @@ body::after {
 <div id="panel-agenda" class="panel">
   <div class="ag-wrap" id="agenda-body"></div>
 </div>
+<!-- PAINEL ESCALA -->
+<div id="panel-escala" class="panel">
+  <div class="ag-wrap" id="escala-body"></div>
+</div>
 
 </div><!-- /content -->
 
-<div id="sheet-bg" class="sheet-bg" onclick="if(event.target===this)fecharSheet()">
-  <div class="sheet"><div class="sheet-handle"></div><div id="sheet-body"></div></div>
+<div id="sheet-bg" class="sheet-bg" onclick="if(event.target===this&&!sheetFirme)fecharSheet()">
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-top"><div class="sheet-handle"></div><button class="sheet-x" onclick="fecharSheet()" aria-label="Fechar">×</button></div>
+    <div id="sheet-body"></div>
+  </div>
 </div>
-
 <div id="toast" class="toast"></div>
 
 <script>
@@ -928,6 +996,7 @@ async function carregarDados() {
     renderMusicas();
     renderCultos();
     renderAgenda();
+    renderEscala();
     carregarConfigAgenda();
   } catch(e) {
     toast('Erro ao carregar planilha.', true);
@@ -1671,8 +1740,10 @@ function showTab(id, btn) {
       const t = p.textContent.toLowerCase();
       if (id === 'cultos' && t.includes('culto')) p.classList.add('active');
       if (id === 'agenda' && t.includes('agenda')) p.classList.add('active');
+      if (id === 'escala' && t.includes('escala')) p.classList.add('active');
     });
     if (id === 'agenda') { renderAgenda(); carregarConfigAgenda(); setTimeout(talvezMostrarCalendario, 700); }
+    if (id === 'escala') { renderEscala(); carregarConfigAgenda(); }
     if (id === 'cultos') renderCultos();
   }
 }
@@ -1723,6 +1794,7 @@ async function carregarConfigAgenda() {
         pessoas: r.config.pessoas || []
       };
       renderAgenda();
+      if (typeof renderEscala === 'function') renderEscala();
     }
   } catch (e) { /* segue com os padrões */ }
 }
@@ -1747,8 +1819,12 @@ function exigirLider(fn) {
 }
 
 // ── sheets (painéis que sobem de baixo) ──
-function abrirSheet(html) {
-  document.getElementById('sheet-body').innerHTML = html;
+let sheetFirme = false;
+function abrirSheet(html, firme) {
+  sheetFirme = !!firme; // formulários longos não fecham ao tocar fora (só no X)
+  const body = document.getElementById('sheet-body');
+  body.innerHTML = html;
+  body.scrollTop = 0;
   document.getElementById('sheet-bg').classList.add('open');
   document.body.style.overflow = 'hidden';
 }
@@ -1756,9 +1832,55 @@ function fecharSheet() {
   document.getElementById('sheet-bg').classList.remove('open');
   document.body.style.overflow = '';
 }
-
+document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharSheet(); });
 // ── tela principal ──
 function splitNomes(s) { return (s || '').split(/\s*(?:[,;\/\n]|\se\s)\s*/).map(x => x.trim()).filter(Boolean); }
+
+const ICO_REL = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+const ICO_MAIS = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>';
+const ICO_LAPIS = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg>';
+const ICO_SETA = '<svg class="ag-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+
+let agAberto = ''; // domingo (ou data) expandido na lista
+
+function ministroLimpo(c) { return (c && c.ministra && c.ministra !== '-' && c.ministra !== 'Montreal') ? c.ministra : ''; }
+function escalaHtml(c) {
+  if (!c) return '';
+  const mi = ministroLimpo(c);
+  if (!(mi || c.vozes || c.musicos)) return '';
+  let h = '<div class="ag-eyebrow" style="margin-top:12px">Escala</div>';
+  if (mi) h += '<div class="ag-min">Ministro(a): ' + esc(mi) + '</div>';
+  if (c.vozes) h += '<div class="ag-min">Vozes: ' + esc(c.vozes) + '</div>';
+  if (c.musicos) h += '<div class="ag-min">Músicos: ' + esc(c.musicos) + '</div>';
+  return h;
+}
+function repertorioHtml(songs) {
+  if (!songs.length) return '<p class="ag-empty">Ainda sem repertório.</p>';
+  return '<div class="ag-rep">' + songs.map((m, i) =>
+    '<div class="ag-song"><span class="n">' + (i+1) + '</span><span class="nm">' + esc(m.nome) + '</span>' + (m.tom ? '<span class="tm">' + esc(m.tom) + '</span>' : '') + '</div>').join('') + '</div>';
+}
+function botaoEditarCulto(k, c) {
+  return '<button class="ag-btn-main' + (musicasDoCulto(c).length ? ' sec' : '') + '" onclick="exigirLider(()=>abrirCulto(\'' + k + '\'))">' + ICO_LAPIS + (musicasDoCulto(c).length ? 'Editar culto' : 'Montar repertório') + '</button>';
+}
+function diaBloco(d) { return '<div class="ag-day"><b>' + d.getDate() + '</b><i style="color:' + COR_MES[d.getMonth()] + '">' + MESES_ABR[d.getMonth()] + '</i></div>'; }
+function agToggle(k) { agAberto = (agAberto === k) ? '' : k; renderAgenda(); }
+
+// item da lista: toca para abrir os detalhes e o botão Editar culto
+function itemLista(k, titulo, ehDom) {
+  const d = fromYmd(k), c = cultoDaData(d), songs = musicasDoCulto(c), aberto = agAberto === k;
+  let h = '<div class="ag-item' + (aberto ? ' open' : '') + '"><div class="ag-next" onclick="agToggle(\'' + k + '\')">' + diaBloco(d) +
+    '<div style="flex:1;min-width:0"><div class="t">' + titulo + '</div><div class="s">' + (songs.length ? songs.length + ' músicas' : 'repertório a definir') + '</div></div>' + ICO_SETA + '</div>';
+  if (aberto) {
+    h += '<div class="ag-det">';
+    if (ehDom) {
+      h += '<div class="ag-line">' + ICO_REL + '<span class="lbl">Ensaio</span><span class="hr">' + fmtHora(ensaioDaData(k)) + '</span><span class="sp"></span>' +
+           '<button class="ag-btn-alt" onclick="exigirLider(()=>abrirHorario(\'' + k + '\'))">' + ICO_LAPIS + 'Alterar</button></div>';
+      h += '<div class="ag-line">' + ICO_REL + '<span class="lbl">Culto</span><span class="hr">' + fmtHora(agendaCfg.culto) + '</span></div>';
+    }
+    h += '<div class="ag-eyebrow" style="margin-top:8px">Repertório</div>' + repertorioHtml(songs) + escalaHtml(c) + botaoEditarCulto(k, c) + '</div>';
+  }
+  return h + '</div>';
+}
 
 function renderAgenda() {
   const el = document.getElementById('agenda-body');
@@ -1767,54 +1889,34 @@ function renderAgenda() {
   const d0 = doms[0], k0 = ymd(d0);
   const c0 = cultoDaData(d0);
   const songs = musicasDoCulto(c0);
-  const relogio = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
 
   let h = '<div class="ag-head"><div><h1>Agenda</h1><span>' + MESES[d0.getMonth()] + ' ' + d0.getFullYear() + '</span></div>' +
     '<button class="ag-cal-link" onclick="abrirCalendario()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Calendário</button></div>';
+  h += '<div style="padding:10px 16px 0"><button class="ag-btn-main sec" style="margin:0" onclick="exigirLider(()=>abrirCulto(\'\'))">' + ICO_MAIS + 'Adicionar culto</button></div>';
+
+  // próximo domingo em destaque (sempre aberto)
   h += '<section class="ag-card">';
-  h += '<div class="ag-top"><div class="ag-day"><b>' + d0.getDate() + '</b><i style="color:' + COR_MES[d0.getMonth()] + '">' + MESES_ABR[d0.getMonth()] + '</i></div>';
-  h += '<div><div class="ag-eyebrow">Próximo domingo</div><div class="ag-date">' + diaLongo(d0) + '</div></div></div>';
+  h += '<div class="ag-top">' + diaBloco(d0) + '<div><div class="ag-eyebrow">Próximo domingo</div><div class="ag-date">' + diaLongo(d0) + '</div></div></div>';
   h += '<div class="ag-sep"></div>';
-  h += '<div class="ag-line">' + relogio + '<span class="lbl">Ensaio</span><span class="hr">' + fmtHora(ensaioDaData(k0)) + '</span><span class="sp"></span>';
-  h += '<button class="ag-btn-alt" onclick="exigirLider(()=>abrirHorario(\'' + k0 + '\'))"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg>Alterar</button></div>';
-  h += '<div class="ag-line">' + relogio + '<span class="lbl">Culto</span><span class="hr">' + fmtHora(agendaCfg.culto) + '</span></div>';
+  h += '<div class="ag-line">' + ICO_REL + '<span class="lbl">Ensaio</span><span class="hr">' + fmtHora(ensaioDaData(k0)) + '</span><span class="sp"></span>';
+  h += '<button class="ag-btn-alt" onclick="exigirLider(()=>abrirHorario(\'' + k0 + '\'))">' + ICO_LAPIS + 'Alterar</button></div>';
+  h += '<div class="ag-line">' + ICO_REL + '<span class="lbl">Culto</span><span class="hr">' + fmtHora(agendaCfg.culto) + '</span></div>';
   h += '<div class="ag-sep" style="margin:8px 0 14px"></div>';
-  h += '<div class="ag-eyebrow">Repertório</div>';
-  if (songs.length) {
-    h += '<div class="ag-rep">' + songs.map((m, i) =>
-      '<div class="ag-song"><span class="n">' + (i+1) + '</span><span class="nm">' + esc(m.nome) + '</span>' + (m.tom ? '<span class="tm">' + esc(m.tom) + '</span>' : '') + '</div>').join('') + '</div>';
-  } else {
-    h += '<p class="ag-empty">Ainda sem repertório.</p>';
-  }
-  if (c0) {
-    const mi = (c0.ministra && c0.ministra !== '-' && c0.ministra !== 'Montreal') ? c0.ministra : '';
-    if (mi || c0.vozes || c0.musicos) {
-      h += '<div class="ag-eyebrow" style="margin-top:12px">Escala</div>';
-      if (mi) h += '<div class="ag-min">Ministro(a): ' + esc(mi) + '</div>';
-      if (c0.vozes) h += '<div class="ag-min">Vozes: ' + esc(c0.vozes) + '</div>';
-      if (c0.musicos) h += '<div class="ag-min">Músicos: ' + esc(c0.musicos) + '</div>';
-    }
-  }
-  h += '<button class="ag-btn-main' + (songs.length ? ' sec' : '') + '" onclick="exigirLider(()=>abrirCulto(\'' + k0 + '\'))"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>' + (c0 ? 'Editar culto' : 'Adicionar culto') + '</button>';
+  h += '<div class="ag-eyebrow">Repertório</div>' + repertorioHtml(songs) + escalaHtml(c0) + botaoEditarCulto(k0, c0);
   h += '</section>';
 
   h += '<div class="ag-eyebrow ag-next-title">Próximos domingos</div>';
   doms.slice(1).forEach(d => {
-    const k = ymd(d), n = musicasDoCulto(cultoDaData(d)).length;
-    h += '<div class="ag-next" onclick="exigirLider(()=>abrirCulto(\'' + k + '\'))"><div class="ag-day"><b>' + d.getDate() + '</b><i style="color:' + COR_MES[d.getMonth()] + '">' + MESES_ABR[d.getMonth()] + '</i></div>';
-    h += '<div><div class="t">Ensaio ' + fmtHora(ensaioDaData(k)) + ' · Culto ' + fmtHora(agendaCfg.culto) + '</div><div class="s">' + (n ? n + ' músicas' : 'repertório a definir') + '</div></div></div>';
+    const k = ymd(d);
+    h += itemLista(k, 'Ensaio ' + fmtHora(ensaioDaData(k)) + ' · Culto ' + fmtHora(agendaCfg.culto), true);
   });
 
   const hojeK = ymd(new Date());
   const vistos = new Set(doms.map(ymd));
-  const outros = cultos.map(c => ({ k: ymd(parseDataBR(c.data)), c })).filter(x => x.k >= hojeK && !vistos.has(x.k)).sort((a, b) => a.k < b.k ? -1 : 1).slice(0, 8);
+  const outros = cultos.map(c => ymd(parseDataBR(c.data))).filter((k, i, a) => k >= hojeK && !vistos.has(k) && a.indexOf(k) === i).sort().slice(0, 8);
   if (outros.length) {
     h += '<div class="ag-eyebrow ag-next-title">Outros cultos cadastrados</div>';
-    outros.forEach(x => {
-      const d = fromYmd(x.k), n = musicasDoCulto(x.c).length;
-      h += '<div class="ag-next" onclick="exigirLider(()=>abrirCulto(\'' + x.k + '\'))"><div class="ag-day"><b>' + d.getDate() + '</b><i style="color:' + COR_MES[d.getMonth()] + '">' + MESES_ABR[d.getMonth()] + '</i></div>' +
-           '<div><div class="t">' + diaLongo(d).split(',')[0] + ' · Culto</div><div class="s">' + (n ? n + ' músicas' : 'repertório a definir') + '</div></div></div>';
-    });
+    outros.forEach(k => { h += itemLista(k, diaLongo(fromYmd(k)).split(',')[0] + ' · Culto', fromYmd(k).getDay() === 0); });
   }
 
   const extras = agendaCfg.extras.filter(x => x.data >= hojeK).sort((a, b) => (a.data + a.hora) < (b.data + b.hora) ? -1 : 1);
@@ -1822,14 +1924,13 @@ function renderAgenda() {
   if (!extras.length) h += '<p class="ag-empty" style="margin:0 16px 10px">Nenhum ensaio extra marcado.</p>';
   extras.forEach(x => {
     const d = fromYmd(x.data);
-    h += '<div class="ag-next" style="cursor:default"><div class="ag-day"><b>' + d.getDate() + '</b><i style="color:' + COR_MES[d.getMonth()] + '">' + MESES_ABR[d.getMonth()] + '</i></div>' +
+    h += '<div class="ag-next" style="cursor:default">' + diaBloco(d) +
          '<div style="flex:1;min-width:0"><div class="t">' + diaLongo(d).split(',')[0] + ' · ' + fmtHora(x.hora) + '</div>' + (x.obs ? '<div class="s">' + esc(x.obs) + '</div>' : '') + '</div>' +
          '<button class="im-x" aria-label="Remover ensaio extra" onclick="exigirLider(()=>removerExtra(\'' + x.data + '\',\'' + x.hora + '\'))">×</button></div>';
   });
   h += '<div style="padding:12px 16px 0"><button class="ag-btn-main sec" style="margin:0" onclick="exigirLider(abrirExtra)">+ Adicionar ensaio extra</button></div>';
   el.innerHTML = h;
 }
-
 // ── ensaios extras (durante a semana) ──
 function abrirExtra() {
   const amanha = new Date(); amanha.setDate(amanha.getDate() + 1);
@@ -1991,7 +2092,7 @@ function parseMensagem(txt) {
 }
 
 // ── adicionar / editar culto ──
-let ac = { data: '', ministro: '', vozes: [], musicos: [], rows: [], ensaio: '', ensaioOrig: '', temCulto: false, extraAntes: null };
+let ac = { data: '', rows: [], ensaio: '', ensaioOrig: '', temCulto: false, extraAntes: null };
 
 function novaLinhaMusica(nome, tom, mp3) {
   return Object.assign({ typed: nome || '', tom: tom || '', mp3: mp3 || '', decisao: '' }, acharMusica(nome || ''));
@@ -2000,14 +2101,20 @@ function ehDomingo(k) { return fromYmd(k).getDay() === 0; }
 
 function acCarregar(k) {
   const dt = fromYmd(k), c = cultoDaData(dt);
-  const mi = c && c.ministra && c.ministra !== '-' && c.ministra !== 'Montreal' ? c.ministra : '';
   const rows = musicasDoCulto(c).map(m => novaLinhaMusica(m.nome, m.tom, m.mp3));
   const extra = agendaCfg.extras.find(x => x.data === k) || null;
   const ensaio = ehDomingo(k) ? (normHora(ensaioDaData(k)) || '09:00') : (extra ? extra.hora : '19:30');
-  ac = { data: k, ministro: mi, vozes: splitNomes(c ? c.vozes : ''), musicos: splitNomes(c ? c.musicos : ''),
-         rows: rows.length ? rows : [novaLinhaMusica('', '', '')], ensaio, ensaioOrig: ensaio, temCulto: !!c, extraAntes: extra };
+  ac = { data: k,
+         rows: rows.length ? rows : [novaLinhaMusica('', '', '')], ensaio, ensaioOrig: ensaio, temCulto: rows.length > 0, extraAntes: extra };
 }
-function abrirCulto(k) { acCarregar(k || ymd(proximosDomingos(1)[0])); acRender(); }
+// k vazio = botão geral "Adicionar culto": sugere o primeiro domingo ainda sem repertório
+function abrirCulto(k) {
+  if (!k) {
+    const livre = proximosDomingos(8).find(d => !musicasDoCulto(cultoDaData(d)).length);
+    k = ymd(livre || proximosDomingos(1)[0]);
+  }
+  acCarregar(k); acRender();
+}
 
 function acMudarData(v) {
   if (!v) { ac.data = ''; acAtualizarBotao(); return; }
@@ -2044,40 +2151,9 @@ function acAddLinha() { ac.rows.push(novaLinhaMusica('', '', '')); acRender(); s
 function acPendente() { return ac.rows.some(r => r.typed.trim() && r.tipo === 'sugerir' && r.decisao === ''); }
 function acAtualizarBotao() { const b = document.getElementById('ac-save'); if (b) b.disabled = acPendente() || !ac.data; }
 
-function pessoasLista() {
-  const set = new Set(agendaCfg.pessoas);
-  ac.vozes.concat(ac.musicos).forEach(n => set.add(n));
-  return [...set];
-}
-function acChips(campo) {
-  return pessoasLista().map(n => '<button type="button" class="pc' + (ac[campo].includes(n) ? ' on' : '') + '" data-n="' + esc(n) + '" onclick="acToggle(\'' + campo + '\',this.dataset.n)">' + esc(n) + '</button>').join('') +
-    '<button type="button" class="pc add" onclick="acNovaPessoa(\'' + campo + '\')">+ nova pessoa</button>';
-}
-function acToggle(campo, nome) {
-  const l = ac[campo], i = l.indexOf(nome);
-  if (i >= 0) l.splice(i, 1); else l.push(nome);
-  document.getElementById('ac-chips-vozes').innerHTML = acChips('vozes');
-  document.getElementById('ac-chips-musicos').innerHTML = acChips('musicos');
-}
-async function acNovaPessoa(campo) {
-  const nome = (prompt('Nome da pessoa:') || '').trim();
-  if (!nome) return;
-  try {
-    const r = await api({ action: 'addPessoa', nome });
-    if (r.code === 'senha') { sessaoExpirou(); return; }
-    if (!r.ok) throw new Error(r.msg || 'erro');
-    if (!agendaCfg.pessoas.some(p => p.toLowerCase() === nome.toLowerCase())) agendaCfg.pessoas.push(nome);
-    const real = agendaCfg.pessoas.find(p => p.toLowerCase() === nome.toLowerCase());
-    if (!ac[campo].includes(real)) ac[campo].push(real);
-    document.getElementById('ac-chips-vozes').innerHTML = acChips('vozes');
-    document.getElementById('ac-chips-musicos').innerHTML = acChips('musicos');
-  } catch (e) { toast('Não salvou a pessoa: ' + e.message, true); }
-}
-
 function acRender() {
   const d = ac.data ? fromYmd(ac.data) : null;
-  const ministros = [...new Set(agendaCfg.pessoas.concat(cultos.map(c => c.ministra).filter(x => x && x !== '-' && x !== 'Montreal')))].slice(0, 40);
-  let h = '<div class="sh-title">' + (ac.temCulto ? 'Editar culto' : 'Adicionar culto') + '</div><div class="sh-sub">Tudo é opcional, menos a data.</div>';
+  let h = '<div class="sh-title">' + (ac.temCulto ? 'Editar culto' : 'Adicionar culto') + '</div><div class="sh-sub">Repertório e ensaio. A escala fica na aba Escala. Tudo é opcional, menos a data.</div>';
   h += '<button class="im-mini" style="margin-top:12px;height:38px" onclick="abrirColar()">Colar mensagem do WhatsApp</button>';
   h += '<label class="sh-label" for="ac-data">Data do culto</label><input id="ac-data" class="sh-input" type="date" value="' + ac.data + '" onchange="acMudarData(this.value)">';
   h += '<label class="sh-label" for="ac-ensaio">Ensaio' + (d && d.getDay() === 0 ? '' : ' (cria um ensaio extra nesse dia)') + '</label><input id="ac-ensaio" class="sh-input" type="time" step="900" value="' + esc(ac.ensaio) + '" oninput="ac.ensaio=normHora(this.value)||\'\'">';
@@ -2090,19 +2166,15 @@ function acRender() {
   });
   h += '<datalist id="ac-songs">' + musicas.map(m => '<option value="' + esc(m.nome) + '">').join('') + '</datalist>';
   h += '<button class="im-mini" style="margin-top:10px;height:38px" onclick="acAddLinha()">+ Adicionar música</button>';
-  h += '<label class="sh-label" for="ac-min">Ministro(a)</label><input id="ac-min" class="sh-input" list="ac-min-list" value="' + esc(ac.ministro) + '" placeholder="Quem ministra" oninput="ac.ministro=this.value">';
-  h += '<datalist id="ac-min-list">' + ministros.map(m => '<option value="' + esc(m) + '">').join('') + '</datalist>';
-  h += '<label class="sh-label">Vozes</label><div class="pc-wrap" id="ac-chips-vozes">' + acChips('vozes') + '</div>';
-  h += '<label class="sh-label">Músicos</label><div class="pc-wrap" id="ac-chips-musicos">' + acChips('musicos') + '</div>';
   h += '<button class="sh-save" id="ac-save" onclick="acSalvar(false)">Salvar culto</button>';
-  abrirSheet(h);
+  abrirSheet(h, true);
   acAtualizarBotao();
 }
 
 function abrirColar() {
   abrirSheet('<div class="sh-title">Colar mensagem</div><div class="sh-p">Cole a mensagem do WhatsApp. O app lê a data e as músicas e volta para o formulário.</div>' +
     '<textarea id="imp-texto" class="sh-text" placeholder="LOUVOR DOMINGO | 20 DE DEZEMBRO&#10;1- Música&#10;2- Música - D"></textarea>' +
-    '<button class="sh-save" onclick="colarLer()">Ler mensagem</button>');
+    '<button class="sh-save" onclick="colarLer()">Ler mensagem</button>', true);
 }
 function colarLer() {
   const r = parseMensagem(document.getElementById('imp-texto').value);
@@ -2123,7 +2195,7 @@ async function acSalvar(substituir) {
   });
   const dataAlvo = ac.data;
   try {
-    const r = await api({ action: 'salvarCulto', data: dataAlvo, ministro: ac.ministro.trim(), musicas: lista, novas, vozes: ac.vozes.join(', '), musicos: ac.musicos.join(', '), substituir: !!substituir });
+    const r = await api({ action: 'salvarCulto', data: dataAlvo, musicas: lista, novas, substituir: !!substituir });
     if (r.code === 'senha') { sessaoExpirou(); return; }
     if (r.code === 'existe') {
       if (confirm('Já existe repertório nessa data. Substituir pelo que está no formulário?')) { acSalvar(true); return; }
@@ -2152,11 +2224,11 @@ async function acSalvar(substituir) {
 
     // atualiza a tela na hora (a planilha publicada demora uns minutos)
     cultos = cultos.filter(c => ymd(parseDataBR(c.data)) !== dataAlvo);
-    cultos.push({ data: ymdParaBR(dataAlvo), ministra: ac.ministro.trim() || (r.ministro || ''), vozes: r.vozes || '', musicos: r.musicos || '',
+    cultos.push({ data: ymdParaBR(dataAlvo), ministra: r.ministro || '', vozes: r.vozes || '', musicos: r.musicos || '',
                   musicas: lista.length ? lista.map(m => ({ nome: m.nome, tom: m.tom, usos: 0, mp3: m.mp3 })) : [{ nome: '-', tom: '', usos: 0, mp3: '' }] });
     cultos.sort((a, b) => parseDataBR(b.data) - parseDataBR(a.data));
     novas.forEach(n => { if (!musicas.find(m => m.nome === n)) musicas.push({ nome: n, artista: '', cifra: '', usos: 1, midia: '', ordemOriginal: 9999 }); });
-    try { renderAgenda(); renderCultos(); renderMusicas(); } catch (e3) {}
+    try { renderAgenda(); renderCultos(); renderMusicas(); if (typeof renderEscala === 'function') renderEscala(); } catch (e3) {}
     fecharSheet();
     toast('Culto salvo na planilha.' + avisoEnsaio, !!avisoEnsaio);
   } catch (e) {
@@ -2164,6 +2236,176 @@ async function acSalvar(substituir) {
   }
 }
 
+// ── aba Escala (todos veem; só quem tem a senha edita) ──
+const ESC_N = 9; // ≈ 2 meses de domingos
+let es = { rows: [], aberto: -1, extra: 0 };
+
+function nomeOrdem(a, b) { return a.localeCompare(b, 'pt', { sensitivity: 'base' }); }
+function pessoasTodas(sel) {
+  const set = new Set(agendaCfg.pessoas);
+  (sel || []).forEach(n => set.add(n));
+  return [...set].sort(nomeOrdem);
+}
+
+function renderEscala() {
+  const el = document.getElementById('escala-body');
+  if (!el) return;
+  const doms = proximosDomingos(ESC_N);
+  let h = '<div class="ag-head"><div><h1>Escala</h1><span>Quem toca em cada domingo</span></div>' +
+    '<button class="ag-cal-link" onclick="exigirLider(abrirEscala)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Editar escala</button></div>';
+  h += '<div style="height:10px"></div>';
+  doms.forEach((d, i) => {
+    const c = cultoDaData(d), mi = ministroLimpo(c), v = c && c.vozes, m = c && c.musicos;
+    h += '<div class="es-card' + (i === 0 ? ' prox' : '') + '">' + diaBloco(d) + '<div class="es-info">' +
+      (i === 0 ? '<div class="ag-eyebrow">Próximo domingo</div>' : '') +
+      (mi || v || m
+        ? (mi ? '<div class="es-l"><span>Ministro(a)</span>' + esc(mi) + '</div>' : '') +
+          (v ? '<div class="es-l"><span>Vozes</span>' + esc(v) + '</div>' : '') +
+          (m ? '<div class="es-l"><span>Músicos</span>' + esc(m) + '</div>' : '')
+        : '<div class="es-vazio">Escala a definir</div>') +
+      '</div></div>';
+  });
+  el.innerHTML = h;
+}
+
+// ── editor em lote ──
+function escSnap(r) { return JSON.stringify([r.ministro.trim(), r.vozes.slice().sort(), r.musicos.slice().sort()]); }
+function escCarregar() {
+  const n = ESC_N + es.extra;
+  es.rows = proximosDomingos(n).map(d => {
+    const k = ymd(d), c = cultoDaData(d);
+    const r = { k, ministro: ministroLimpo(c), vozes: splitNomes(c && c.vozes), musicos: splitNomes(c && c.musicos), q: { vozes: '', musicos: '' } };
+    r.orig = escSnap(r);
+    return r;
+  });
+}
+function abrirEscala() { es.extra = 0; es.aberto = 0; escCarregar(); escRender(); }
+function escMais() { // mantém o que já foi editado e acrescenta mais domingos
+  const antigas = es.rows; es.extra += 4; escCarregar();
+  es.rows.forEach((r, i) => { if (antigas[i]) es.rows[i] = antigas[i]; });
+  escRender();
+}
+
+function escResumo(r) {
+  const p = [];
+  if (r.ministro.trim()) p.push(esc(r.ministro.trim()));
+  if (r.vozes.length) p.push(r.vozes.length + ' voz' + (r.vozes.length > 1 ? 'es' : ''));
+  if (r.musicos.length) p.push(r.musicos.length + ' músico' + (r.musicos.length > 1 ? 's' : ''));
+  return p.length ? p.join(' · ') : 'a definir';
+}
+function escMudou() { return es.rows.filter(r => escSnap(r) !== r.orig).length; }
+function escAtualizaTopo(i) {
+  const r = es.rows[i], el = document.getElementById('es-sum-' + i);
+  if (el) el.innerHTML = escResumo(r);
+  const dot = document.getElementById('es-dot-' + i);
+  if (dot) dot.style.display = escSnap(r) !== r.orig ? 'inline-block' : 'none';
+  const b = document.getElementById('es-save'); if (b) { const n = escMudou(); b.disabled = !n; b.textContent = n ? 'Salvar escala (' + n + ')' : 'Salvar escala'; }
+}
+
+function escRender() {
+  let h = '<div class="sh-title">Montar escala</div><div class="sh-sub">Toque em um domingo, escolha as pessoas e salve tudo de uma vez.</div><div style="height:10px"></div>';
+  es.rows.forEach((r, i) => {
+    const d = fromYmd(r.k);
+    h += '<div class="es-row' + (es.aberto === i ? ' open' : '') + '" id="es-row-' + i + '"><div class="es-hd" onclick="escToggle(' + i + ')">' + diaBloco(d) +
+      '<div style="flex:1;min-width:0"><div class="t">' + diaLongo(d).split(',')[0] + ' ' + d.getDate() + ' <i class="es-dot" id="es-dot-' + i + '" style="display:none"></i></div><div class="s" id="es-sum-' + i + '">' + escResumo(r) + '</div></div>' + ICO_SETA + '</div>' +
+      '<div class="es-det" id="es-det-' + i + '"></div></div>';
+  });
+  h += '<button class="im-mini" style="margin-top:12px;height:40px" onclick="escMais()">+ Mostrar mais 4 domingos</button>';
+  h += '<button class="sh-save" id="es-save" onclick="escSalvar()" disabled>Salvar escala</button>';
+  abrirSheet(h, true);
+  if (es.aberto >= 0) escDet(es.aberto);
+  es.rows.forEach((r, i) => escAtualizaTopo(i));
+}
+
+function escToggle(i) {
+  const antes = es.aberto;
+  if (antes >= 0) { const d = document.getElementById('es-det-' + antes); if (d) d.innerHTML = ''; const rr = document.getElementById('es-row-' + antes); if (rr) rr.classList.remove('open'); }
+  es.aberto = (antes === i) ? -1 : i;
+  if (es.aberto >= 0) { document.getElementById('es-row-' + i).classList.add('open'); escDet(i); document.getElementById('es-row-' + i).scrollIntoView({ block: 'nearest' }); }
+}
+
+function escDet(i) {
+  const r = es.rows[i];
+  const ministros = pessoasTodas([r.ministro].filter(Boolean));
+  let h = '<label class="sh-label" for="es-min-' + i + '">Ministro(a)</label><input id="es-min-' + i + '" class="sh-input" list="es-min-list" value="' + esc(r.ministro) + '" placeholder="Quem ministra" oninput="es.rows[' + i + '].ministro=this.value;escAtualizaTopo(' + i + ')">' +
+    '<datalist id="es-min-list">' + ministros.map(m => '<option value="' + esc(m) + '">').join('') + '</datalist>';
+  ['vozes', 'musicos'].forEach(campo => {
+    h += '<label class="sh-label">' + (campo === 'vozes' ? 'Vozes' : 'Músicos') + ' <b class="pk-n" id="pk-n-' + campo + '-' + i + '"></b></label>' +
+      '<input class="sh-input pk-q" placeholder="Buscar pessoa…" oninput="pkBusca(' + i + ',\'' + campo + '\',this.value)">' +
+      '<div class="pk-list" id="pk-' + campo + '-' + i + '"></div>';
+  });
+  h += '<details class="pk-new" id="pk-new-' + i + '"><summary>+ nova pessoa</summary>' +
+    '<input id="pn-nome-' + i + '" class="sh-input" placeholder="Nome" maxlength="60" autocomplete="off">' +
+    '<input id="pn-mail-' + i + '" class="sh-input" type="email" inputmode="email" placeholder="E-mail (para o lembrete de quinta)" autocomplete="off">' +
+    '<div class="pk-new-b"><button class="im-mini" onclick="escNovaPessoa(' + i + ',\'vozes\')">Adicionar às vozes</button><button class="im-mini" onclick="escNovaPessoa(' + i + ',\'musicos\')">Adicionar aos músicos</button></div></details>';
+  const ant = i > 0 ? es.rows[i - 1] : null;
+  if (ant) h += '<button class="im-mini" style="margin-top:12px;height:38px" onclick="escCopiar(' + i + ')">Copiar do domingo anterior</button>';
+  document.getElementById('es-det-' + i).innerHTML = h;
+  pkRender(i, 'vozes'); pkRender(i, 'musicos');
+}
+
+function pkRender(i, campo) {
+  const r = es.rows[i], el = document.getElementById('pk-' + campo + '-' + i);
+  if (!el) return;
+  const q = norm(r.q[campo]);
+  const lista = pessoasTodas(r[campo]).filter(n => !q || norm(n).includes(q));
+  el.innerHTML = lista.length ? lista.map(n => '<button type="button" class="pk-i' + (r[campo].includes(n) ? ' on' : '') + '" data-n="' + esc(n) + '" onclick="pkToggle(' + i + ',\'' + campo + '\',this.dataset.n)"><span class="bx"></span>' + esc(n) + '</button>').join('')
+    : '<div class="pk-vazio">Ninguém encontrado. Use “+ nova pessoa”.</div>';
+  const n = document.getElementById('pk-n-' + campo + '-' + i);
+  if (n) n.textContent = r[campo].length ? '· ' + r[campo].length + ' selecionado' + (r[campo].length > 1 ? 's' : '') : '';
+}
+function pkBusca(i, campo, v) { es.rows[i].q[campo] = v; pkRender(i, campo); }
+function pkToggle(i, campo, nome) {
+  const l = es.rows[i][campo], j = l.indexOf(nome);
+  if (j >= 0) l.splice(j, 1); else l.push(nome);
+  pkRender(i, campo); escAtualizaTopo(i);
+}
+function escCopiar(i) {
+  const a = es.rows[i - 1], r = es.rows[i];
+  r.ministro = a.ministro; r.vozes = a.vozes.slice(); r.musicos = a.musicos.slice();
+  escDet(i); escAtualizaTopo(i);
+}
+
+function emailValido(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e) && e.length <= 120; }
+async function escNovaPessoa(i, campo) {
+  const nome = document.getElementById('pn-nome-' + i).value.trim().replace(/^[=+\-@]+/, '');
+  const email = document.getElementById('pn-mail-' + i).value.trim();
+  if (!nome) { toast('Digite o nome.', true); return; }
+  if (email && !emailValido(email)) { toast('E-mail inválido.', true); return; }
+  try {
+    const r = await api({ action: 'addPessoa', nome, email });
+    if (r.code === 'senha') { sessaoExpirou(); return; }
+    if (!r.ok) throw new Error(r.msg || 'erro');
+    let real = agendaCfg.pessoas.find(p => p.toLowerCase() === nome.toLowerCase());
+    if (!real) { agendaCfg.pessoas.push(nome); real = nome; }
+    const l = es.rows[i][campo]; if (!l.includes(real)) l.push(real);
+    document.getElementById('pn-nome-' + i).value = ''; document.getElementById('pn-mail-' + i).value = '';
+    document.getElementById('pk-new-' + i).open = false;
+    pkRender(i, 'vozes'); pkRender(i, 'musicos'); escAtualizaTopo(i);
+    toast(nome + ' adicionado(a).');
+  } catch (e) { toast('Não salvou a pessoa: ' + e.message, true); }
+}
+
+async function escSalvar() {
+  const mudadas = es.rows.filter(r => escSnap(r) !== r.orig);
+  if (!mudadas.length) { toast('Nada mudou.'); return; }
+  const btn = document.getElementById('es-save'); btn.disabled = true; btn.textContent = 'Salvando…';
+  const escala = mudadas.map(r => ({ data: r.k, ministro: r.ministro.trim(), vozes: r.vozes.join(', '), musicos: r.musicos.join(', ') }));
+  try {
+    const res = await api({ action: 'salvarEscala', escala });
+    if (res.code === 'senha') { sessaoExpirou(); return; }
+    if (!res.ok) throw new Error(res.msg || 'erro');
+    // atualiza a tela na hora (a planilha publicada demora uns minutos)
+    escala.forEach(e => {
+      let c = cultoDaData(fromYmd(e.data));
+      if (!c) { c = { data: ymdParaBR(e.data), ministra: '', vozes: '', musicos: '', musicas: [{ nome: '-', tom: '', usos: 0, mp3: '' }] }; cultos.push(c); }
+      c.ministra = e.ministro; c.vozes = e.vozes; c.musicos = e.musicos;
+    });
+    cultos.sort((a, b) => parseDataBR(b.data) - parseDataBR(a.data));
+    try { renderEscala(); renderAgenda(); renderCultos(); } catch (e3) {}
+    fecharSheet(); toast('Escala salva na planilha (' + escala.length + ' domingo' + (escala.length > 1 ? 's' : '') + ').');
+  } catch (e) { btn.disabled = false; btn.textContent = 'Salvar escala'; toast('Não salvou: ' + e.message, true); }
+}
 // ── calendário ──
 let calAutoMostrado = false;
 function calEstado() { try { return JSON.parse(localStorage.getItem('rs_cal') || 'null') || {}; } catch (e) { return {}; } }
@@ -2178,7 +2420,44 @@ function talvezMostrarCalendario() {
   calSalvar({ adiado: Date.now() }); // se fechar sem escolher, só volta daqui a 30 dias
   abrirCalendario(true);
 }
-function calJaAssino() { calSalvar({ assina: true }); fecharSheet(); toast('Pronto, não vou perguntar de novo.'); }
+function pessoaLocal() { try { return JSON.parse(localStorage.getItem('rs_pessoa') || 'null'); } catch (e) { return null; } }
+function emailBloco() {
+  const p = pessoaLocal();
+  if (p && p.email) {
+    return '<div class="cal-mail ok"><b>✓ Lembrete de quinta ativo</b><span>' + esc(p.email) + '</span><button class="im-mini" onclick="calTrocarEmail()">Trocar</button></div>';
+  }
+  return '<div class="cal-mail"><b>Lembrete por e-mail (opcional)</b>' +
+    '<span>Toda quinta você recebe o ensaio, o culto e o repertório. Só para isso, sem spam.</span>' +
+    '<input id="cal-nome" class="sh-input" placeholder="Seu nome" maxlength="60" autocomplete="name">' +
+    '<input id="cal-mail" class="sh-input" type="email" inputmode="email" placeholder="Seu e-mail" autocomplete="email">' +
+    '<button class="im-mini" style="height:42px;margin-top:8px;width:100%" id="cal-mail-b" onclick="calEnviarEmail()">Receber lembrete</button></div>';
+}
+function calTrocarEmail() { try { localStorage.removeItem('rs_pessoa'); } catch (e) {} abrirCalendario(false); }
+// devolve true se salvou (ou se não havia nada preenchido), false se faltou algo
+async function calEnviarEmail(silencioso) {
+  const n = document.getElementById('cal-nome'), m = document.getElementById('cal-mail');
+  if (!n || !m) return true;
+  const nome = n.value.trim().replace(/^[=+\-@]+/, ''), email = m.value.trim();
+  if (!nome && !email) { if (!silencioso) toast('Preencha nome e e-mail.', true); return silencioso ? true : false; }
+  if (!nome) { toast('Digite seu nome.', true); n.focus(); return false; }
+  if (!emailValido(email)) { toast('E-mail inválido.', true); m.focus(); return false; }
+  const b = document.getElementById('cal-mail-b'); if (b) { b.disabled = true; b.textContent = 'Salvando…'; }
+  try {
+    const r = await api({ action: 'registrarPessoa', nome, email }, '');
+    if (!r.ok) throw new Error(r.msg || 'erro');
+    try { localStorage.setItem('rs_pessoa', JSON.stringify({ nome, email })); } catch (e) {}
+    if (!agendaCfg.pessoas.some(p => p.toLowerCase() === nome.toLowerCase())) agendaCfg.pessoas.push(nome);
+    toast('Pronto! Você vai receber o lembrete de quinta.');
+    return true;
+  } catch (e) {
+    if (b) { b.disabled = false; b.textContent = 'Receber lembrete'; }
+    toast('Não salvou: ' + e.message, true); return false;
+  }
+}
+async function calJaAssino() {
+  if (!(await calEnviarEmail(true))) return;
+  calSalvar({ assina: true }); fecharSheet(); toast('Pronto, não vou perguntar de novo.');
+}
 function abrirCalendario(auto) {
   const host = location.host || 'banda-rivesud.netlify.app';
   const web = 'webcal://' + host + '/agenda.ics';
@@ -2187,8 +2466,9 @@ function abrirCalendario(auto) {
     '<a class="ag-btn-main" style="text-decoration:none" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/r?cid=' + encodeURIComponent(web) + '">Adicionar ao Google Calendar</a>' +
     '<a class="ag-btn-main sec" style="text-decoration:none;margin-top:8px" href="' + web + '">Adicionar ao Apple Calendar</a>' +
     '<div class="cal-link"><span>' + host + '/agenda.ics</span><button onclick="copiarLinkCal()">Copiar</button></div>' +
+    emailBloco() +
     '<div style="display:flex;gap:8px;margin-top:14px"><button class="im-mini" style="flex:1;height:44px" onclick="calJaAssino()">Já assino</button>' +
-    (auto ? '<button class="im-mini" style="flex:1;height:44px" onclick="fecharSheet()">Agora não</button>' : '<button class="im-mini" style="flex:1;height:44px" onclick="fecharSheet()">Fechar</button>') + '</div>');
+    (auto ? '<button class="im-mini" style="flex:1;height:44px" onclick="fecharSheet()">Agora não</button>' : '<button class="im-mini" style="flex:1;height:44px" onclick="fecharSheet()">Fechar</button>') + '</div>', true);
 }
 function copiarLinkCal() {
   const t = window._calHttps || '';
