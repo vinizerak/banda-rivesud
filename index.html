@@ -554,7 +554,7 @@ body::after {
 .toast.erro { background: rgba(139,32,32,0.8); }
 
 /* ═══ ABA AGENDA ═══ */
-#panel-agenda { position: fixed; inset: 0; z-index: 1; background: #0d0d0d; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-top: 56px; padding-bottom: 96px; }
+#panel-agenda { position: fixed; inset: 0; z-index: 1; background: #0d0d0d; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-top: 56px; padding-bottom: 40px; }
 #panel-agenda.active { display: block; }
 .ag-wrap { max-width: 600px; margin: 0 auto; }
 .ag-head { display: flex; align-items: baseline; justify-content: space-between; padding: 18px 16px 4px; }
@@ -639,6 +639,16 @@ body::after {
 .cal-link span { flex: 1; font-size: 12px; color: rgba(255,255,255,.7); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cal-link button { height: 40px; padding: 0 14px; border: 0; border-radius: 8px; background: rgba(255,255,255,.12); color: #fff; font: 600 12px 'DM Sans', sans-serif; cursor: pointer; }
 .sh-p { margin: 6px 0 16px; font-size: 13px; line-height: 1.55; color: rgba(255,255,255,.7); }
+.ag-head { align-items: center; }
+.ag-head span { display: block; margin-top: 2px; }
+.ag-cal-link { height: 36px; padding: 0 14px; display: inline-flex; align-items: center; gap: 6px; border-radius: 99px; border: .5px solid rgba(255,255,255,.28); background: rgba(255,255,255,.08); color: #fff; font: 500 12px 'DM Sans', sans-serif; cursor: pointer; }
+.pc-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+.pc { height: 36px; padding: 0 14px; border-radius: 99px; border: .5px solid rgba(255,255,255,.25); background: transparent; color: rgba(255,255,255,.8); font: 500 13px 'DM Sans', sans-serif; cursor: pointer; }
+.pc.on { background: rgba(93,187,58,.2); border-color: rgba(93,187,58,.7); color: #9DDF5F; }
+.pc.add { border-style: dashed; color: rgba(255,255,255,.6); }
+.ac-mp3 { margin-top: 6px; font-size: 12px; color: rgba(255,255,255,.6); }
+.ac-mp3 summary { cursor: pointer; padding: 4px 0; }
+.ac-mp3 .sh-input { margin-top: 4px; padding: 8px 12px; font-size: 13px; }
 
 </style>
 </head>
@@ -768,8 +778,6 @@ body::after {
 <!-- PAINEL AGENDA -->
 <div id="panel-agenda" class="panel">
   <div class="ag-wrap" id="agenda-body"></div>
-  <div class="ag-sub"><button class="ag-btn-main" onclick="abrirCalendario()">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Assinar calendário da banda</button></div>
 </div>
 
 </div><!-- /content -->
@@ -1664,7 +1672,7 @@ function showTab(id, btn) {
       if (id === 'cultos' && t.includes('culto')) p.classList.add('active');
       if (id === 'agenda' && t.includes('agenda')) p.classList.add('active');
     });
-    if (id === 'agenda') { renderAgenda(); carregarConfigAgenda(); }
+    if (id === 'agenda') { renderAgenda(); carregarConfigAgenda(); setTimeout(talvezMostrarCalendario, 700); }
     if (id === 'cultos') renderCultos();
   }
 }
@@ -1681,7 +1689,7 @@ const MESES     = ['janeiro','fevereiro','março','abril','maio','junho','julho'
 const MESES_ABR = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 const COR_MES   = ['#4FC3A8','#6FA8F0','#9DDF5F','#E8C44F','#F0A04F','#F07070','#F07070','#E8708F','#B08AF0','#F0A04F','#6FA8F0','#F07070'];
 
-let agendaCfg = { ensaioPadrao: ENSAIO_PADRAO, culto: CULTO_PADRAO, overrides: {}, extras: [] };
+let agendaCfg = { ensaioPadrao: ENSAIO_PADRAO, culto: CULTO_PADRAO, overrides: {}, extras: [], pessoas: [] };
 
 // ── helpers ──
 function ymd(d) { return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
@@ -1711,7 +1719,8 @@ async function carregarConfigAgenda() {
         ensaioPadrao: normHora(r.config.ensaioPadrao) || ENSAIO_PADRAO,
         culto: normHora(r.config.culto) || CULTO_PADRAO,
         overrides: r.config.overrides || {},
-        extras: r.config.extras || []
+        extras: r.config.extras || [],
+        pessoas: r.config.pessoas || []
       };
       renderAgenda();
     }
@@ -1749,6 +1758,8 @@ function fecharSheet() {
 }
 
 // ── tela principal ──
+function splitNomes(s) { return (s || '').split(/\s*(?:[,;\/\n]|\se\s)\s*/).map(x => x.trim()).filter(Boolean); }
+
 function renderAgenda() {
   const el = document.getElementById('agenda-body');
   if (!el) return;
@@ -1758,7 +1769,8 @@ function renderAgenda() {
   const songs = musicasDoCulto(c0);
   const relogio = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
 
-  let h = '<div class="ag-head"><h1>Agenda</h1><span>' + MESES[d0.getMonth()] + ' ' + d0.getFullYear() + '</span></div>';
+  let h = '<div class="ag-head"><div><h1>Agenda</h1><span>' + MESES[d0.getMonth()] + ' ' + d0.getFullYear() + '</span></div>' +
+    '<button class="ag-cal-link" onclick="abrirCalendario()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Calendário</button></div>';
   h += '<section class="ag-card">';
   h += '<div class="ag-top"><div class="ag-day"><b>' + d0.getDate() + '</b><i style="color:' + COR_MES[d0.getMonth()] + '">' + MESES_ABR[d0.getMonth()] + '</i></div>';
   h += '<div><div class="ag-eyebrow">Próximo domingo</div><div class="ag-date">' + diaLongo(d0) + '</div></div></div>';
@@ -1771,21 +1783,40 @@ function renderAgenda() {
   if (songs.length) {
     h += '<div class="ag-rep">' + songs.map((m, i) =>
       '<div class="ag-song"><span class="n">' + (i+1) + '</span><span class="nm">' + esc(m.nome) + '</span>' + (m.tom ? '<span class="tm">' + esc(m.tom) + '</span>' : '') + '</div>').join('') + '</div>';
-    if (c0 && c0.ministra && c0.ministra !== '-') h += '<div class="ag-min">Ministro(a): ' + esc(c0.ministra) + '</div>';
-    h += '<button class="ag-btn-main sec" onclick="exigirLider(abrirImportar)">Substituir pelo texto do WhatsApp</button>';
   } else {
-    h += '<p class="ag-empty">Ainda sem repertório. Quando o(a) ministro(a) mandar a mensagem do WhatsApp, é só colar aqui.</p>';
-    h += '<button class="ag-btn-main" style="margin-top:0" onclick="exigirLider(abrirImportar)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4V5z"/></svg>Importar mensagem do WhatsApp</button>';
+    h += '<p class="ag-empty">Ainda sem repertório.</p>';
   }
+  if (c0) {
+    const mi = (c0.ministra && c0.ministra !== '-' && c0.ministra !== 'Montreal') ? c0.ministra : '';
+    if (mi || c0.vozes || c0.musicos) {
+      h += '<div class="ag-eyebrow" style="margin-top:12px">Escala</div>';
+      if (mi) h += '<div class="ag-min">Ministro(a): ' + esc(mi) + '</div>';
+      if (c0.vozes) h += '<div class="ag-min">Vozes: ' + esc(c0.vozes) + '</div>';
+      if (c0.musicos) h += '<div class="ag-min">Músicos: ' + esc(c0.musicos) + '</div>';
+    }
+  }
+  h += '<button class="ag-btn-main' + (songs.length ? ' sec' : '') + '" onclick="exigirLider(()=>abrirCulto(\'' + k0 + '\'))"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>' + (c0 ? 'Editar culto' : 'Adicionar culto') + '</button>';
   h += '</section>';
 
   h += '<div class="ag-eyebrow ag-next-title">Próximos domingos</div>';
   doms.slice(1).forEach(d => {
     const k = ymd(d), n = musicasDoCulto(cultoDaData(d)).length;
-    h += '<div class="ag-next" onclick="exigirLider(()=>abrirHorario(\'' + k + '\'))"><div class="ag-day"><b>' + d.getDate() + '</b><i style="color:' + COR_MES[d.getMonth()] + '">' + MESES_ABR[d.getMonth()] + '</i></div>';
+    h += '<div class="ag-next" onclick="exigirLider(()=>abrirCulto(\'' + k + '\'))"><div class="ag-day"><b>' + d.getDate() + '</b><i style="color:' + COR_MES[d.getMonth()] + '">' + MESES_ABR[d.getMonth()] + '</i></div>';
     h += '<div><div class="t">Ensaio ' + fmtHora(ensaioDaData(k)) + ' · Culto ' + fmtHora(agendaCfg.culto) + '</div><div class="s">' + (n ? n + ' músicas' : 'repertório a definir') + '</div></div></div>';
   });
+
   const hojeK = ymd(new Date());
+  const vistos = new Set(doms.map(ymd));
+  const outros = cultos.map(c => ({ k: ymd(parseDataBR(c.data)), c })).filter(x => x.k >= hojeK && !vistos.has(x.k)).sort((a, b) => a.k < b.k ? -1 : 1).slice(0, 8);
+  if (outros.length) {
+    h += '<div class="ag-eyebrow ag-next-title">Outros cultos cadastrados</div>';
+    outros.forEach(x => {
+      const d = fromYmd(x.k), n = musicasDoCulto(x.c).length;
+      h += '<div class="ag-next" onclick="exigirLider(()=>abrirCulto(\'' + x.k + '\'))"><div class="ag-day"><b>' + d.getDate() + '</b><i style="color:' + COR_MES[d.getMonth()] + '">' + MESES_ABR[d.getMonth()] + '</i></div>' +
+           '<div><div class="t">' + diaLongo(d).split(',')[0] + ' · Culto</div><div class="s">' + (n ? n + ' músicas' : 'repertório a definir') + '</div></div></div>';
+    });
+  }
+
   const extras = agendaCfg.extras.filter(x => x.data >= hojeK).sort((a, b) => (a.data + a.hora) < (b.data + b.hora) ? -1 : 1);
   h += '<div class="ag-eyebrow ag-next-title">Ensaios extras</div>';
   if (!extras.length) h += '<p class="ag-empty" style="margin:0 16px 10px">Nenhum ensaio extra marcado.</p>';
@@ -1899,7 +1930,6 @@ async function salvarHorario() {
 
 // ── importar mensagem do WhatsApp ──
 const MES_MAP = { janeiro:0, fevereiro:1, marco:2, abril:3, maio:4, junho:5, julho:6, agosto:7, setembro:8, outubro:9, novembro:10, dezembro:11 };
-let imp = { texto: '', data: '', rows: [], ministro: '', copiar: true };
 
 function norm(s) { return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim(); }
 function bigramas(s) { const t = ' ' + s + ' '; const o = []; for (let i = 0; i < t.length - 1; i++) o.push(t.slice(i, i + 2)); return o; }
@@ -1929,6 +1959,7 @@ function acharMusica(nome) {
 function parseMensagem(txt) {
   const linhas = txt.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
   let data = '';
+  let achou = false;
   const rows = [];
   const reMusica = /^(\d{1,2})\s*[-–—.)]\s*(.+)$/;
   const reTom = /^(.*\S)\s+[-–—]\s+([A-G][#b♯♭]?(?:m|maj7|sus4|sus2|7)?(?:\/[A-G][#b♯♭]?)?)$/;
@@ -1950,119 +1981,214 @@ function parseMensagem(txt) {
           const hoje = new Date(); hoje.setHours(0,0,0,0);
           let dt = new Date(hoje.getFullYear(), mes, parseInt(d[1], 10));
           if (dt < new Date(hoje.getTime() - 60 * 86400000)) dt = new Date(hoje.getFullYear() + 1, mes, parseInt(d[1], 10));
-          data = ymd(dt);
+          data = ymd(dt); achou = true;
         }
       }
     }
   }
   if (!data) data = ymd(proximosDomingos(1)[0]);
-  return { data, rows };
+  return { data, rows, achou };
 }
 
-function abrirImportar() {
-  abrirSheet('<div class="sh-title">Importar mensagem</div><div class="sh-p">Cole a mensagem que veio no WhatsApp. O app lê a data e as músicas e você confere antes de salvar.</div>' +
-    '<textarea id="imp-texto" class="sh-text" placeholder="LOUVOR DOMINGO | 20 DE DEZEMBRO&#10;1- Música&#10;2- Música - D"></textarea>' +
-    '<button class="sh-save" onclick="impLer()">Ler mensagem</button>');
+// ── adicionar / editar culto ──
+let ac = { data: '', ministro: '', vozes: [], musicos: [], rows: [], ensaio: '', ensaioOrig: '', temCulto: false, extraAntes: null };
+
+function novaLinhaMusica(nome, tom, mp3) {
+  return Object.assign({ typed: nome || '', tom: tom || '', mp3: mp3 || '', decisao: '' }, acharMusica(nome || ''));
 }
-function impLer() {
-  const txt = document.getElementById('imp-texto').value;
-  const r = parseMensagem(txt);
-  if (!r.rows.length) { toast('Não encontrei músicas numeradas (ex.: “1- Nome”).', true); return; }
-  imp = { texto: txt, data: r.data, ministro: '', copiar: true, rows: r.rows.map(x => Object.assign({ tom: x.tom, typed: x.typed }, acharMusica(x.typed), { decisao: '' })) };
-  impRender();
+function ehDomingo(k) { return fromYmd(k).getDay() === 0; }
+
+function acCarregar(k) {
+  const dt = fromYmd(k), c = cultoDaData(dt);
+  const mi = c && c.ministra && c.ministra !== '-' && c.ministra !== 'Montreal' ? c.ministra : '';
+  const rows = musicasDoCulto(c).map(m => novaLinhaMusica(m.nome, m.tom, m.mp3));
+  const extra = agendaCfg.extras.find(x => x.data === k) || null;
+  const ensaio = ehDomingo(k) ? (normHora(ensaioDaData(k)) || '09:00') : (extra ? extra.hora : '19:30');
+  ac = { data: k, ministro: mi, vozes: splitNomes(c ? c.vozes : ''), musicos: splitNomes(c ? c.musicos : ''),
+         rows: rows.length ? rows : [novaLinhaMusica('', '', '')], ensaio, ensaioOrig: ensaio, temCulto: !!c, extraAntes: extra };
 }
-function impNomeFinal(r) {
-  if (r.tipo === 'exato') return r.nome;
-  if (r.tipo === 'sugerir' && r.decisao === 'usar') return r.nome;
-  return r.typed.trim();
+function abrirCulto(k) { acCarregar(k || ymd(proximosDomingos(1)[0])); acRender(); }
+
+function acMudarData(v) {
+  if (!v) { ac.data = ''; acAtualizarBotao(); return; }
+  if (cultoDaData(fromYmd(v))) { acCarregar(v); acRender(); return; }
+  ac.data = v; ac.temCulto = false;
+  const extra = agendaCfg.extras.find(x => x.data === v) || null;
+  ac.extraAntes = extra;
+  ac.ensaio = ehDomingo(v) ? (normHora(ensaioDaData(v)) || '09:00') : (extra ? extra.hora : '19:30');
+  ac.ensaioOrig = ac.ensaio;
+  const i = document.getElementById('ac-ensaio'); if (i) i.value = ac.ensaio;
+  acAtualizarBotao();
 }
-function impEhNova(r) { return !(r.tipo === 'exato' || (r.tipo === 'sugerir' && r.decisao === 'usar')); }
-function impStatus(i) {
-  const r = imp.rows[i];
+
+function acStatus(i) {
+  const r = ac.rows[i];
+  if (!r.typed.trim()) return '';
   if (r.tipo === 'exato') return '<span class="im-chip ok">✓ na lista</span>';
-  if (r.tipo === 'sugerir' && r.decisao === 'usar') return '<span class="im-chip ok">✓ usando “' + esc(r.nome) + '”</span> <button class="im-mini" onclick="impDecidir(' + i + ',\'\')">trocar</button>';
-  if (r.tipo === 'sugerir' && r.decisao === '') return '<span class="im-chip ask">Parecida: “' + esc(r.nome) + '”</span> <button class="im-mini" onclick="impDecidir(' + i + ',\'usar\')">Usar essa</button> <button class="im-mini" onclick="impDecidir(' + i + ',\'nova\')">É nova</button>';
+  if (r.tipo === 'sugerir' && r.decisao === 'usar') return '<span class="im-chip ok">✓ usando “' + esc(r.nome) + '”</span> <button class="im-mini" onclick="acDecidir(' + i + ',\'\')">trocar</button>';
+  if (r.tipo === 'sugerir' && r.decisao === '') return '<span class="im-chip ask">Parecida: “' + esc(r.nome) + '”</span> <button class="im-mini" onclick="acDecidir(' + i + ',\'usar\')">Usar essa</button> <button class="im-mini" onclick="acDecidir(' + i + ',\'nova\')">É nova</button>';
   return '<span class="im-chip new">+ Será cadastrada em Músicas</span>';
 }
-function impDecidir(i, d) { imp.rows[i].decisao = d; document.getElementById('im-st-' + i).innerHTML = impStatus(i); impAtualizarBotao(); }
-function impNome(i, v) {
-  const r = imp.rows[i];
-  r.typed = v;
-  const m = acharMusica(v);
-  r.tipo = m.tipo; r.nome = m.nome; r.decisao = '';
-  document.getElementById('im-st-' + i).innerHTML = impStatus(i);
-  impAtualizarBotao();
+function acNomeFinal(r) { return (r.tipo === 'exato' || (r.tipo === 'sugerir' && r.decisao === 'usar')) ? r.nome : r.typed.trim(); }
+function acEhNova(r) { return !(r.tipo === 'exato' || (r.tipo === 'sugerir' && r.decisao === 'usar')); }
+function acDecidir(i, d) { ac.rows[i].decisao = d; document.getElementById('ac-st-' + i).innerHTML = acStatus(i); acAtualizarBotao(); }
+function acNome(i, v) {
+  const r = ac.rows[i], m = acharMusica(v);
+  r.typed = v; r.tipo = m.tipo; r.nome = m.nome; r.decisao = '';
+  document.getElementById('ac-st-' + i).innerHTML = acStatus(i); acAtualizarBotao();
 }
-function impTom(i, v) { imp.rows[i].tom = v.trim(); }
-function impRemover(i) { imp.rows.splice(i, 1); impRender(); }
-function impPendente() { return imp.rows.some(r => r.tipo === 'sugerir' && r.decisao === '') || imp.rows.some(r => !r.typed.trim()); }
-function impAtualizarBotao() {
-  const b = document.getElementById('imp-save'); if (!b) return;
-  b.disabled = impPendente() || !imp.rows.length || !imp.data;
+function acTom(i, v) { ac.rows[i].tom = v.trim(); }
+function acMp3(i, v) { ac.rows[i].mp3 = v.trim(); }
+function acRemover(i) { ac.rows.splice(i, 1); if (!ac.rows.length) ac.rows.push(novaLinhaMusica('', '', '')); acRender(); }
+function acAddLinha() { ac.rows.push(novaLinhaMusica('', '', '')); acRender(); setTimeout(() => { const l = document.querySelectorAll('.ac-nome'); if (l.length) l[l.length - 1].focus(); }, 50); }
+function acPendente() { return ac.rows.some(r => r.typed.trim() && r.tipo === 'sugerir' && r.decisao === ''); }
+function acAtualizarBotao() { const b = document.getElementById('ac-save'); if (b) b.disabled = acPendente() || !ac.data; }
+
+function pessoasLista() {
+  const set = new Set(agendaCfg.pessoas);
+  ac.vozes.concat(ac.musicos).forEach(n => set.add(n));
+  return [...set];
 }
-function impToggleCopiar() { imp.copiar = !imp.copiar; document.getElementById('imp-sw').classList.toggle('on', imp.copiar); }
-function impRender() {
-  const ministros = [...new Set(cultos.map(c => c.ministra).filter(x => x && x !== '-' && x !== 'Montreal'))].slice(0, 12);
-  let h = '<div class="sh-title">Conferir</div><div class="sh-sub">Veja se está tudo certo antes de salvar.</div>';
-  h += '<label class="sh-label" for="imp-data">Data do culto</label><input id="imp-data" class="sh-input" type="date" value="' + imp.data + '" oninput="imp.data=this.value;impAtualizarBotao()">';
-  h += '<label class="sh-label">Músicas</label>';
-  imp.rows.forEach((r, i) => {
-    h += '<div class="im-row"><div class="im-num">' + (i + 1) + '</div><div class="im-main"><input class="sh-input" value="' + esc(r.typed) + '" oninput="impNome(' + i + ',this.value)">' +
-         '<div class="im-st" id="im-st-' + i + '">' + impStatus(i) + '</div></div>' +
-         '<input class="sh-input im-tom" value="' + esc(r.tom) + '" placeholder="tom" maxlength="8" oninput="impTom(' + i + ',this.value)"><button class="im-x" aria-label="Remover música" onclick="impRemover(' + i + ')">×</button></div>';
-  });
-  h += '<label class="sh-label" for="imp-min">Ministro(a)</label><input id="imp-min" class="sh-input" list="imp-min-list" value="' + esc(imp.ministro) + '" placeholder="Quem ministra neste domingo" oninput="imp.ministro=this.value">';
-  h += '<datalist id="imp-min-list">' + ministros.map(m => '<option value="' + esc(m) + '">').join('') + '</datalist>';
-  h += '<div class="sh-switch"><span>Copiar vozes e músicos do último culto</span><button class="sw on" id="imp-sw" role="switch" aria-label="Copiar vozes e músicos" onclick="impToggleCopiar()"></button></div>';
-  const d = fromYmd(imp.data || ymd(new Date()));
-  h += '<button class="sh-save" id="imp-save" onclick="impSalvar(false)">Salvar culto de ' + d.getDate() + ' ' + MESES_ABR[d.getMonth()] + '</button>';
-  abrirSheet(h);
-  document.getElementById('imp-sw').classList.toggle('on', imp.copiar);
-  impAtualizarBotao();
+function acChips(campo) {
+  return pessoasLista().map(n => '<button type="button" class="pc' + (ac[campo].includes(n) ? ' on' : '') + '" data-n="' + esc(n) + '" onclick="acToggle(\'' + campo + '\',this.dataset.n)">' + esc(n) + '</button>').join('') +
+    '<button type="button" class="pc add" onclick="acNovaPessoa(\'' + campo + '\')">+ nova pessoa</button>';
 }
-async function impSalvar(substituir) {
-  const btn = document.getElementById('imp-save'); btn.disabled = true; btn.textContent = 'Salvando…';
-  const novas = [];
-  const lista = imp.rows.map(r => {
-    const nome = impNomeFinal(r);
-    if (impEhNova(r) && !novas.includes(nome)) novas.push(nome);
-    return { nome, tom: r.tom };
-  });
+function acToggle(campo, nome) {
+  const l = ac[campo], i = l.indexOf(nome);
+  if (i >= 0) l.splice(i, 1); else l.push(nome);
+  document.getElementById('ac-chips-vozes').innerHTML = acChips('vozes');
+  document.getElementById('ac-chips-musicos').innerHTML = acChips('musicos');
+}
+async function acNovaPessoa(campo) {
+  const nome = (prompt('Nome da pessoa:') || '').trim();
+  if (!nome) return;
   try {
-    const r = await api({ action: 'salvarCulto', data: imp.data, ministro: imp.ministro.trim(), musicas: lista, novas, copiarVozes: imp.copiar, substituir: !!substituir });
+    const r = await api({ action: 'addPessoa', nome });
+    if (r.code === 'senha') { sessaoExpirou(); return; }
+    if (!r.ok) throw new Error(r.msg || 'erro');
+    if (!agendaCfg.pessoas.some(p => p.toLowerCase() === nome.toLowerCase())) agendaCfg.pessoas.push(nome);
+    const real = agendaCfg.pessoas.find(p => p.toLowerCase() === nome.toLowerCase());
+    if (!ac[campo].includes(real)) ac[campo].push(real);
+    document.getElementById('ac-chips-vozes').innerHTML = acChips('vozes');
+    document.getElementById('ac-chips-musicos').innerHTML = acChips('musicos');
+  } catch (e) { toast('Não salvou a pessoa: ' + e.message, true); }
+}
+
+function acRender() {
+  const d = ac.data ? fromYmd(ac.data) : null;
+  const ministros = [...new Set(agendaCfg.pessoas.concat(cultos.map(c => c.ministra).filter(x => x && x !== '-' && x !== 'Montreal')))].slice(0, 40);
+  let h = '<div class="sh-title">' + (ac.temCulto ? 'Editar culto' : 'Adicionar culto') + '</div><div class="sh-sub">Tudo é opcional, menos a data.</div>';
+  h += '<button class="im-mini" style="margin-top:12px;height:38px" onclick="abrirColar()">Colar mensagem do WhatsApp</button>';
+  h += '<label class="sh-label" for="ac-data">Data do culto</label><input id="ac-data" class="sh-input" type="date" value="' + ac.data + '" onchange="acMudarData(this.value)">';
+  h += '<label class="sh-label" for="ac-ensaio">Ensaio' + (d && d.getDay() === 0 ? '' : ' (cria um ensaio extra nesse dia)') + '</label><input id="ac-ensaio" class="sh-input" type="time" step="900" value="' + esc(ac.ensaio) + '" oninput="ac.ensaio=normHora(this.value)||\'\'">';
+  h += '<label class="sh-label">Músicas</label>';
+  ac.rows.forEach((r, i) => {
+    h += '<div class="im-row"><div class="im-num">' + (i + 1) + '</div><div class="im-main"><input class="sh-input ac-nome" list="ac-songs" placeholder="Nome da música" value="' + esc(r.typed) + '" oninput="acNome(' + i + ',this.value)">' +
+         '<div class="im-st" id="ac-st-' + i + '">' + acStatus(i) + '</div>' +
+         '<details class="ac-mp3"' + (r.mp3 ? ' open' : '') + '><summary>Link do MP3</summary><input class="sh-input" placeholder="https://…" value="' + esc(r.mp3) + '" oninput="acMp3(' + i + ',this.value)"></details></div>' +
+         '<input class="sh-input im-tom" value="' + esc(r.tom) + '" placeholder="tom" maxlength="8" oninput="acTom(' + i + ',this.value)"><button class="im-x" aria-label="Remover música" onclick="acRemover(' + i + ')">×</button></div>';
+  });
+  h += '<datalist id="ac-songs">' + musicas.map(m => '<option value="' + esc(m.nome) + '">').join('') + '</datalist>';
+  h += '<button class="im-mini" style="margin-top:10px;height:38px" onclick="acAddLinha()">+ Adicionar música</button>';
+  h += '<label class="sh-label" for="ac-min">Ministro(a)</label><input id="ac-min" class="sh-input" list="ac-min-list" value="' + esc(ac.ministro) + '" placeholder="Quem ministra" oninput="ac.ministro=this.value">';
+  h += '<datalist id="ac-min-list">' + ministros.map(m => '<option value="' + esc(m) + '">').join('') + '</datalist>';
+  h += '<label class="sh-label">Vozes</label><div class="pc-wrap" id="ac-chips-vozes">' + acChips('vozes') + '</div>';
+  h += '<label class="sh-label">Músicos</label><div class="pc-wrap" id="ac-chips-musicos">' + acChips('musicos') + '</div>';
+  h += '<button class="sh-save" id="ac-save" onclick="acSalvar(false)">Salvar culto</button>';
+  abrirSheet(h);
+  acAtualizarBotao();
+}
+
+function abrirColar() {
+  abrirSheet('<div class="sh-title">Colar mensagem</div><div class="sh-p">Cole a mensagem do WhatsApp. O app lê a data e as músicas e volta para o formulário.</div>' +
+    '<textarea id="imp-texto" class="sh-text" placeholder="LOUVOR DOMINGO | 20 DE DEZEMBRO&#10;1- Música&#10;2- Música - D"></textarea>' +
+    '<button class="sh-save" onclick="colarLer()">Ler mensagem</button>');
+}
+function colarLer() {
+  const r = parseMensagem(document.getElementById('imp-texto').value);
+  if (!r.rows.length) { toast('Não encontrei músicas numeradas (ex.: “1- Nome”).', true); return; }
+  acCarregar(r.data);
+  ac.rows = r.rows.map(x => novaLinhaMusica(x.typed, x.tom, ''));
+  acRender();
+}
+
+async function acSalvar(substituir) {
+  const btn = document.getElementById('ac-save'); btn.disabled = true; btn.textContent = 'Salvando…';
+  const ativas = ac.rows.filter(r => r.typed.trim());
+  const novas = [];
+  const lista = ativas.map(r => {
+    const nome = acNomeFinal(r);
+    if (acEhNova(r) && !novas.includes(nome)) novas.push(nome);
+    return { nome, tom: r.tom, mp3: r.mp3 };
+  });
+  const dataAlvo = ac.data;
+  try {
+    const r = await api({ action: 'salvarCulto', data: dataAlvo, ministro: ac.ministro.trim(), musicas: lista, novas, vozes: ac.vozes.join(', '), musicos: ac.musicos.join(', '), substituir: !!substituir });
     if (r.code === 'senha') { sessaoExpirou(); return; }
     if (r.code === 'existe') {
-      if (confirm('Já existe um culto nessa data. Substituir pelas músicas novas?')) { impSalvar(true); return; }
+      if (confirm('Já existe repertório nessa data. Substituir pelo que está no formulário?')) { acSalvar(true); return; }
       btn.disabled = false; btn.textContent = 'Salvar culto'; return;
     }
     if (!r.ok) throw new Error(r.msg || 'erro');
-    aplicarCultoLocal(r.vozes || '', r.musicos || '', lista, novas);
+
+    // ensaio junto
+    let avisoEnsaio = '';
+    if (ac.ensaio) {
+      try {
+        if (ehDomingo(dataAlvo)) {
+          if (ac.ensaio !== ac.ensaioOrig) {
+            const e = await api({ action: 'setEnsaio', hora: ac.ensaio, escopo: 'data', data: dataAlvo });
+            if (!e.ok) throw new Error(e.msg || 'erro');
+            agendaCfg.overrides[dataAlvo] = ac.ensaio;
+          }
+        } else if (!ac.extraAntes || ac.extraAntes.hora !== ac.ensaio) {
+          if (ac.extraAntes) await api({ action: 'delExtra', data: dataAlvo, hora: ac.extraAntes.hora });
+          const e = await api({ action: 'addExtra', data: dataAlvo, hora: ac.ensaio, obs: 'Ensaio do culto' });
+          if (!e.ok) throw new Error(e.msg || 'erro');
+          agendaCfg.extras = agendaCfg.extras.filter(x => !(x.data === dataAlvo)).concat([{ data: dataAlvo, hora: ac.ensaio, obs: 'Ensaio do culto' }]);
+        }
+      } catch (e2) { avisoEnsaio = ' (o culto salvou, mas o ensaio não: ' + e2.message + ')'; }
+    }
+
+    // atualiza a tela na hora (a planilha publicada demora uns minutos)
+    cultos = cultos.filter(c => ymd(parseDataBR(c.data)) !== dataAlvo);
+    cultos.push({ data: ymdParaBR(dataAlvo), ministra: ac.ministro.trim() || (r.ministro || ''), vozes: r.vozes || '', musicos: r.musicos || '',
+                  musicas: lista.length ? lista.map(m => ({ nome: m.nome, tom: m.tom, usos: 0, mp3: m.mp3 })) : [{ nome: '-', tom: '', usos: 0, mp3: '' }] });
+    cultos.sort((a, b) => parseDataBR(b.data) - parseDataBR(a.data));
+    novas.forEach(n => { if (!musicas.find(m => m.nome === n)) musicas.push({ nome: n, artista: '', cifra: '', usos: 1, midia: '', ordemOriginal: 9999 }); });
+    try { renderAgenda(); renderCultos(); renderMusicas(); } catch (e3) {}
     fecharSheet();
-    toast('Culto salvo na planilha.');
+    toast('Culto salvo na planilha.' + avisoEnsaio, !!avisoEnsaio);
   } catch (e) {
     btn.disabled = false; btn.textContent = 'Salvar culto'; toast('Não salvou: ' + e.message, true);
   }
 }
-function aplicarCultoLocal(vozes, musicos, lista, novas) {
-  const dataBR = ymdParaBR(imp.data);
-  const k = imp.data;
-  cultos = cultos.filter(c => ymd(parseDataBR(c.data)) !== k);
-  cultos.push({ data: dataBR, ministra: imp.ministro.trim(), vozes, musicos, musicas: lista.map(m => ({ nome: m.nome, tom: m.tom, usos: 0, mp3: '' })) });
-  cultos.sort((a, b) => parseDataBR(b.data) - parseDataBR(a.data));
-  novas.forEach(n => { if (!musicas.find(m => m.nome === n)) musicas.push({ nome: n, artista: '', cifra: '', usos: 1, midia: '', ordemOriginal: 9999 }); });
-  try { renderAgenda(); renderCultos(); renderMusicas(); } catch (e) {}
-}
 
 // ── calendário ──
-function abrirCalendario() {
+let calAutoMostrado = false;
+function calEstado() { try { return JSON.parse(localStorage.getItem('rs_cal') || 'null') || {}; } catch (e) { return {}; } }
+function calSalvar(o) { try { localStorage.setItem('rs_cal', JSON.stringify(o)); } catch (e) {} }
+function talvezMostrarCalendario() {
+  if (calAutoMostrado) return;
+  const s = calEstado();
+  if (s.assina) return;
+  if (s.adiado && Date.now() - s.adiado < 30 * 86400000) return;
+  if (document.getElementById('sheet-bg').classList.contains('open')) return;
+  calAutoMostrado = true;
+  calSalvar({ adiado: Date.now() }); // se fechar sem escolher, só volta daqui a 30 dias
+  abrirCalendario(true);
+}
+function calJaAssino() { calSalvar({ assina: true }); fecharSheet(); toast('Pronto, não vou perguntar de novo.'); }
+function abrirCalendario(auto) {
   const host = location.host || 'banda-rivesud.netlify.app';
   const web = 'webcal://' + host + '/agenda.ics';
-  const https = 'https://' + host + '/agenda.ics';
+  window._calHttps = 'https://' + host + '/agenda.ics';
   abrirSheet('<div class="sh-title">Calendário da banda</div><div class="sh-p">Assine uma vez. Ensaio e culto aparecem sozinhos no seu calendário, já com o repertório.</div>' +
     '<a class="ag-btn-main" style="text-decoration:none" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/r?cid=' + encodeURIComponent(web) + '">Adicionar ao Google Calendar</a>' +
     '<a class="ag-btn-main sec" style="text-decoration:none;margin-top:8px" href="' + web + '">Adicionar ao Apple Calendar</a>' +
-    '<div class="cal-link"><span>' + host + '/agenda.ics</span><button onclick="copiarLinkCal()">Copiar</button></div>');
-  window._calHttps = https;
+    '<div class="cal-link"><span>' + host + '/agenda.ics</span><button onclick="copiarLinkCal()">Copiar</button></div>' +
+    '<div style="display:flex;gap:8px;margin-top:14px"><button class="im-mini" style="flex:1;height:44px" onclick="calJaAssino()">Já assino</button>' +
+    (auto ? '<button class="im-mini" style="flex:1;height:44px" onclick="fecharSheet()">Agora não</button>' : '<button class="im-mini" style="flex:1;height:44px" onclick="fecharSheet()">Fechar</button>') + '</div>');
 }
 function copiarLinkCal() {
   const t = window._calHttps || '';
