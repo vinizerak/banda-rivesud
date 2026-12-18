@@ -749,6 +749,9 @@ html, body { overflow-x: hidden; }
 .ac-botoes .sh-del { flex: 0 0 38%; }
 .del-box { margin: 14px 0 4px; padding: 14px; border-radius: 12px; background: rgba(217,83,74,.1); border: .5px solid rgba(217,83,74,.4); display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 1.5; }
 
+/* iOS dá zoom em campos com fonte < 16px: evita ao abrir o teclado */
+input, select, textarea, .sh-input { font-size: 16px !important; }
+
 </style>
 </head>
 <body>
@@ -2513,6 +2516,12 @@ function wzRodape(principal, pular, voltar) {
     '<div class="wz-sec">' + (voltar ? '<button onclick="wzIr(' + (wz.passo - 1) + ')">Voltar</button>' : '<span></span>') +
     (pular ? '<button onclick="wzIr(' + (wz.passo + 1) + ')">' + pular + '</button>' : '') + '</div></div>';
 }
+function wzContinuar() {
+  wz.nome = (wz.nome || '').replace(/^[=+\-@\s]+/, '').trim();
+  if (!wz.nome) return;
+  salvarPessoaLocal();
+  wzIr(2);
+}
 function wzIr(n) { wz.passo = n; wzRender(); }
 
 function wzRender() {
@@ -2524,7 +2533,7 @@ function wzRender() {
       '<div class="pk-list wz-lista">' + lista.map(n => '<button type="button" class="pk-i wz-r' + (wz.nome === n && !wz.novo ? ' on' : '') + '" data-n="' + esc(n) + '" onclick="wzNome(this.dataset.n)"><span class="bx"></span>' + esc(n) + '</button>').join('') +
       '<button type="button" class="pk-i wz-r' + (wz.novo ? ' on' : '') + '" onclick="wzNovo()"><span class="bx"></span>Meu nome não está na lista</button></div>' +
       (wz.novo ? '<input id="wz-nome" class="sh-input" style="margin-top:10px" placeholder="Digite seu nome" maxlength="60" autocomplete="name" value="' + esc(wz.nome) + '" oninput="wz.nome=this.value.trim();wzBotao()">' : '') +
-      wzRodape('<button class="sh-save" id="wz-ok" onclick="wzIr(2)">Continuar</button>', '', false);
+      wzRodape('<button class="sh-save" id="wz-ok" onclick="wzContinuar()">Continuar</button>', '', false);
   } else if (wz.passo === 2) {
     const ativo = pessoaLocal() && pessoaLocal().email;
     h = wzBarra() + '<div class="sh-title">Avisos por e-mail</div>' +
